@@ -78,9 +78,20 @@ và ô tra cứu chỉ nhận 2 mã mẫu `VUONNHO2026` (đã có hồi đáp) v
 - Người chưa có tài khoản: biệt danh chỉ lưu trên trình duyệt, máy chủ chỉ nhận khi họ ghim lời nhắn.
   Người có tài khoản: lời nhắn ký bằng biệt danh của tài khoản.
 
+## Lời nhắn mỗi ngày (Góc lời nhắn)
+
+- Nhóm tự cập nhật trong trang tính **Lời nhắn mỗi ngày**, không cần sửa code và không giới hạn số câu.
+  Hàm `caiDat` nạp sẵn 100 câu khi trang còn trống.
+- **Thêm câu:** gõ vào một dòng mới ở cột **Lời nhắn** (tối đa 300 ký tự), cột **Hiển thị** chọn `Có`
+  (để trống cũng tính là hiện).
+- **Tạm ẩn câu:** chọn `Không` ở cột Hiển thị. **Xóa hẳn:** xóa dòng.
+- Mỗi ngày web hiện một câu theo thứ tự các câu đang hiển thị, xoay vòng hết danh sách.
+  Nút "Cho mình một lời nhắn khác" rút ngẫu nhiên các câu còn lại.
+- Sửa xong có thể mất tới 10 phút web mới cập nhật. Nếu chưa kết nối được trang tính,
+  web tự dùng 40 câu dự phòng có sẵn trong `LOI_NHAN` (`index.html`).
+
 ## Đổi câu chữ trên web
 
-- **Lời nhắn hôm nay** (mục Góc lời nhắn) đổi mỗi ngày theo danh sách `LOI_NHAN` trong `index.html`.
 - **Câu nói của hôm nay** hiện khi người dùng gõ từ ngữ nguy hiểm, lấy từ danh sách `QUOTE_NGAY`.
 - **Gợi ý biệt danh** ghép từ `TEN_A`, `TEN_B` và `TEN_RIENG` (tối đa 24 ký tự, chỉ chữ, số, khoảng trắng).
 - **Từ ngữ nguy hiểm** nằm ở `MAU_NGUY_CO`, có ở **cả** `index.html` và `Code.gs`. Sửa ở đâu thì sửa cả hai nơi.
@@ -98,7 +109,7 @@ và ô tra cứu chỉ nhận 2 mã mẫu `VUONNHO2026` (đã có hồi đáp) v
 
 - Máy chủ giới hạn 20 thư và 60 lượt tra cứu mỗi phút (toàn hệ thống) để chống phá hoại.
   Sửa trong `Code.gs` nếu cần.
-- Quên mã thì không tra cứu lại được, vì nhóm không lưu mã gốc. Web hỏi lại hai lần (lần hai phải gõ
-  4 ký tự cuối của mã) và cho tải mã về máy để hạn chế việc này. Người có tài khoản thì không cần mã:
+- Quên mã thì không tra cứu lại được, vì nhóm không lưu mã gốc. Web hỏi lại "Bạn đã lưu mã chưa?"
+  và cho sao chép hoặc tải mã về máy để hạn chế việc này. Người có tài khoản thì không cần mã:
   thư đã nằm sẵn trong hòm thư của họ.
 - Email phản hồi chưa tự động gửi; nhóm trả lời email thủ công.

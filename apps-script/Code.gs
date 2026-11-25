@@ -11,6 +11,9 @@
  * Người quản lý gõ lời hồi đáp vào cột H, dán đường dẫn podcast vào J, bài hát vào K.
  * Cột I tự điền ngày. Thư có từ ngữ nguy hiểm được tô đỏ và đánh dấu "Có" ở cột M.
  *
+ * Trang "Lời nhắn mỗi ngày": mỗi dòng là một câu cho mục Góc lời nhắn. Thêm dòng để thêm câu,
+ * chọn "Không" ở cột Hiển thị để tạm ẩn. Web đổi câu mỗi ngày theo thứ tự các câu đang hiển thị.
+ *
  * Trang "Tài khoản": mật khẩu và mã khôi phục chỉ lưu dạng băm có muối (không đọc ngược được).
  * Mã thư cũng chỉ lưu dạng băm, nên người xem bảng tính không biết mã của người gửi.
  */
@@ -29,7 +32,15 @@ var MAU_CAN_CHU_Y = '#FAD9D3';
 var CHU_DE = ['Học tập và đại học', 'Tình bạn và các mối quan hệ', 'Cảm xúc cá nhân',
               'Cuộc sống và sự thay đổi', 'Chủ đề khác'];
 var MONG_MUON = ['Mình chỉ muốn chia sẻ, không cần hồi đáp', 'Mình muốn nhận một lời động viên',
+                 'Mình muốn nhận được lời khuyên', 'Mình muốn nhận được sự đồng cảm',
+                 // hai lựa chọn cũ: vẫn nhận để trang web đang mở bản cũ gửi được
                  'Mình muốn nhận một vài gợi ý', 'Mình muốn được giới thiệu nguồn hỗ trợ phù hợp'];
+
+/* Lời nhắn mỗi ngày (Góc lời nhắn): nhóm tự thêm, sửa, ẩn câu trong trang này */
+var TEN_TRANG_LOI_NHAN = 'Lời nhắn mỗi ngày';
+var TIEU_DE_LOI_NHAN = ['Lời nhắn', 'Hiển thị', 'Ghi chú'];
+var SO_LOI_NHAN_TOI_DA = 1000;
+var GIOI_HAN_XEM_LOI_NHAN_MOI_PHUT = 600;
 
 /* Bảng ghim: lời nhắn động viên công khai, chỉ hiện khi cột "Duyệt" = "Có" */
 var TEN_TRANG_GHIM = 'Bảng ghim';
@@ -92,6 +103,20 @@ function caiDat() {
   tk.getRange('C:D').setNumberFormat('@');
   tk.hideColumns(TK_MUOI, TK_PHIEN - TK_MUOI + 1);
 
+  var ln = ss.getSheetByName(TEN_TRANG_LOI_NHAN) || ss.insertSheet(TEN_TRANG_LOI_NHAN);
+  ln.getRange(1, 1, 1, TIEU_DE_LOI_NHAN.length).setValues([TIEU_DE_LOI_NHAN]).setFontWeight('bold');
+  ln.setFrozenRows(1);
+  ln.setColumnWidth(1, 520);
+  ln.setColumnWidth(3, 240);
+  ln.getRange('A:A').setWrap(true);
+  if (ln.getLastRow() < 2) { // trang mới: nạp sẵn các lời nhắn mẫu
+    ln.getRange(2, 1, LOI_NHAN_MAU.length, 2).setValues(LOI_NHAN_MAU.map(function (s) { return [s, 'Có']; }));
+  }
+  ln.getRange(2, 2, ln.getMaxRows() - 1, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(['Có', 'Không'], true)
+      .setHelpText('Chọn "Không" để tạm ẩn câu này khỏi web').build());
+  CacheService.getScriptCache().remove('loinhanngay');
+
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('MUOI')) props.setProperty('MUOI', Utilities.getUuid() + Utilities.getUuid());
   if (!props.getProperty('BI_MAT')) props.setProperty('BI_MAT', Utilities.getUuid() + Utilities.getUuid());
@@ -102,7 +127,7 @@ function caiDat() {
 var HANH_DONG = {
   gui: guiThu, tracuu: traCuu, ghim: ghimLoiNhan, bangghim: xemBangGhim,
   dangky: dangKy, dangnhap: dangNhap, khoiphuc: khoiPhuc, hopthu: xemHopThu,
-  catthu: catThu, doibietdanh: doiBietDanh, xoataikhoan: xoaTaiKhoan
+  catthu: catThu, doibietdanh: doiBietDanh, xoataikhoan: xoaTaiKhoan, loinhanngay: xemLoiNhanNgay
 };
 
 function doGet() {
@@ -131,6 +156,7 @@ function doPost(e) {
 function onEdit(e) {
   var r = e.range, sh = r.getSheet(), ten = sh.getName();
   if (ten === TEN_TRANG_GHIM) { CacheService.getScriptCache().remove('bangghim'); return; }
+  if (ten === TEN_TRANG_LOI_NHAN) { CacheService.getScriptCache().remove('loinhanngay'); return; }
   if (ten !== TEN_TRANG) return;
   var c1 = r.getColumn(), c2 = r.getLastColumn();
   var chamPhanHoi = (c1 <= COT_PHAN_HOI && c2 >= COT_PHAN_HOI) || (c1 <= COT_BAI_HAT && c2 >= COT_PODCAST);
@@ -329,6 +355,130 @@ function xemBangGhim() {
   cache.put('bangghim', JSON.stringify(kq), 60);
   return kq;
 }
+
+/* ---------------- Lời nhắn mỗi ngày ---------------- */
+
+/** Các câu đang hiển thị (cột "Hiển thị" khác "Không"), theo thứ tự trong trang tính. */
+function xemLoiNhanNgay() {
+  if (vuotGioiHan('loinhan', GIOI_HAN_XEM_LOI_NHAN_MOI_PHUT)) return loi('qua_tai');
+  var cache = CacheService.getScriptCache();
+  var daLuu = cache.get('loinhanngay');
+  if (daLuu) return JSON.parse(daLuu);
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TEN_TRANG_LOI_NHAN);
+  var ds = [];
+  if (sh && sh.getLastRow() > 1) {
+    sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(function (h) {
+      var chu = boDauNhay(h[0]).trim();
+      if (chu && chu.length <= 300 && String(h[1]).trim() !== 'Không' && ds.length < SO_LOI_NHAN_TOI_DA) ds.push(chu);
+    });
+  }
+  var kq = { ok: true, loiNhan: ds };
+  try { cache.put('loinhanngay', JSON.stringify(kq), 600); } catch (e) { /* danh sách quá dài để lưu tạm: bỏ qua */ }
+  return kq;
+}
+
+var LOI_NHAN_MAU = [
+  'Bạn không cần phải giỏi mọi thứ ngay từ lần đầu tiên.',
+  'Mỗi người đều có một hành trình phát triển riêng.',
+  'Đi chậm một chút cũng không sao, miễn là bạn vẫn đang cố gắng.',
+  'Hãy dịu dàng với chính mình như cách bạn đối xử với những người mình yêu quý.',
+  'Bạn xứng đáng được nghỉ ngơi sau những ngày cố gắng.',
+  'Một bài kiểm tra không nói hết được bạn là ai.',
+  'Nghỉ một chút không có nghĩa là bỏ cuộc.',
+  'Có những ngày chỉ cần đi qua được là đã đủ.',
+  'Cảm xúc nào cũng có lý do của nó. Bạn không cần phải vội xua đi.',
+  'Bạn không cô đơn trong những điều mình đang trải qua.',
+  'Hôm nay bạn đã làm được nhiều hơn bạn nghĩ.',
+  'Uống một ngụm nước, hít thở thật sâu, rồi mình đi tiếp từng bước nhé.',
+  'Không cần hoàn hảo, chỉ cần hôm nay tốt hơn hôm qua một xíu thôi.',
+  'Deadline thì nhiều, nhưng bạn chỉ có một. Nhớ chăm cả bản thân nữa nha.',
+  'Bạn được phép tắt thông báo và sống chậm một buổi tối.',
+  'So sánh mình với khoảnh khắc đẹp nhất của người khác thì chẳng công bằng chút nào.',
+  'Điểm số là một con số, còn bạn là cả một câu chuyện.',
+  'Ngủ đủ giấc cũng là một cách tự thương mình.',
+  'Việc khó nhất hôm nay có khi chỉ là bắt đầu. Bắt đầu năm phút thôi cũng được.',
+  'Bạn đã từng vượt qua những ngày tưởng như không thể. Lần này cũng vậy.',
+  'Hỏi bài, nhờ giúp hay nói "mình đang không ổn" đều là những việc can đảm.',
+  'Khoe với bản thân một điều nhỏ bạn làm được hôm nay đi.',
+  'Năm nhất chông chênh là bình thường. Ai rồi cũng tìm được nhịp của mình.',
+  'Không phải ai cũng hiểu bạn, nhưng bạn vẫn xứng đáng được hiểu.',
+  'Một bữa ăn ngon, một bài nhạc hay, một giấc ngủ sâu: vậy là một ngày ổn rồi.',
+  'Mưa rồi sẽ tạnh, deadline rồi sẽ qua, và bạn sẽ lại cười.',
+  'Chậm mà chắc vẫn về đích, chạy vội mà kiệt sức thì không vui đâu.',
+  'Thất bại hôm nay là dữ liệu cho phiên bản xịn hơn của bạn ngày mai.',
+  'Bạn không cần phải gồng. Ở khu vườn này, mềm yếu một chút cũng được.',
+  'Một tin nhắn "cậu ổn không?" có thể làm ấm cả ngày của ai đó.',
+  'Mỗi chồi non đều cần thời gian. Bạn cũng vậy.',
+  'Đôi khi điều tử tế nhất bạn làm được là cho mình nghỉ ngơi.',
+  'Bạn là nhân vật chính trong câu chuyện của mình, kể cả ở những chương khó.',
+  'Không biết bắt đầu từ đâu? Bắt đầu từ việc dọn bàn học năm phút nhé.',
+  'Những điều bạn đang lo, nửa năm nữa có khi chỉ là chuyện để kể cười.',
+  'Ra ngoài hít chút nắng đi, khu vườn nói vậy đó.',
+  'Bạn đã cố gắng nhiều lắm rồi. Khu vườn thấy hết đó.',
+  'Mình không cần biết hết đường đi, chỉ cần thấy bước tiếp theo.',
+  'Được phép buồn, được phép mệt, và vẫn được phép tự hào về mình.',
+  'Hôm nay thử nói với bản thân một câu thật dễ thương xem sao.',
+  'Không ai nở hoa cùng một mùa. Mùa của bạn rồi sẽ đến.',
+  'Bạn không chậm đâu, bạn đang đi đúng nhịp của mình.',
+  'Một ngày không hiệu quả không làm bạn kém cỏi đi chút nào.',
+  'Có người đang thấy biết ơn vì bạn tồn tại, dù họ chưa kịp nói ra.',
+  'Thử ghi ra ba điều nhỏ làm bạn mỉm cười hôm nay nhé.',
+  'Bạn có quyền nói "không" để giữ năng lượng cho mình.',
+  'Học xong một chương cũng đáng được khen. Khen mình đi nào.',
+  'Lo lắng là dấu hiệu bạn đang quan tâm, không phải dấu hiệu bạn yếu đuối.',
+  'Đừng quên ăn sáng. Khu vườn cần người làm vườn khỏe mạnh.',
+  'Đôi khi đi bộ mười phút còn hiệu quả hơn ngồi lo cả tiếng đồng hồ.',
+  'Bạn không phải là những sai lầm của mình. Bạn là người đang học từ chúng.',
+  'Hôm nay mệt thì mai làm tiếp. Mọi thứ vẫn sẽ chờ bạn.',
+  'Hít vào bốn nhịp, giữ bốn nhịp, thở ra bốn nhịp. Thử ngay bây giờ nhé.',
+  'Những người bạn tốt sẽ không rời đi chỉ vì bạn có một ngày tệ.',
+  'Bạn được phép thay đổi kế hoạch. Đó không phải là thất bại.',
+  'Một cốc trà ấm và mười phút yên tĩnh có thể chữa lành nhiều hơn bạn nghĩ.',
+  'Mỗi lần đứng dậy sau vấp ngã, bạn lại mạnh mẽ thêm một chút.',
+  'Không cần trả lời tin nhắn ngay. Sức khỏe tinh thần của bạn quan trọng hơn.',
+  'Hãy tự hào vì bạn vẫn ở đây, vẫn đang cố gắng.',
+  'Bạn không cần biết mình muốn gì cả đời. Biết mình muốn gì tuần này là đủ rồi.',
+  'Cứ khóc nếu bạn cần. Nước mắt cũng là cách tưới cho khu vườn trong lòng.',
+  'Bài thuyết trình ngày mai sẽ ổn thôi. Bạn đã chuẩn bị rồi mà.',
+  'Đừng so sánh chương một của bạn với chương hai mươi của người khác.',
+  'Nhắn cho gia đình một câu hỏi thăm đi, chắc họ đang nhớ bạn đó.',
+  'Thư viện, ghế đá, căn tin: khu vườn của bạn rộng hơn bạn nghĩ.',
+  'Bạn đáng được đối xử tử tế, bởi người khác và bởi chính bạn.',
+  'Sau cơn mưa, đất mềm hơn để hạt mầm bén rễ.',
+  'Hôm nay chưa xong thì mình chia nhỏ ra. Từng phần nhỏ một thôi.',
+  'Bạn không làm phiền ai khi xin giúp đỡ. Bạn đang cho họ cơ hội được tử tế.',
+  'Mình tin bạn sẽ ổn, kể cả khi bạn chưa tin điều đó.',
+  'Đặt điện thoại xuống một lát và nhìn bầu trời xem nào.',
+  'Thành công không phải đường thẳng. Lên xuống một chút là bình thường.',
+  'Bạn là người duy nhất có thể là chính bạn. Điều đó thật đặc biệt.',
+  'Những việc nhỏ lặp lại mỗi ngày sẽ tạo nên điều lớn lao.',
+  'Đừng quên rằng bạn đã từng mong có được cuộc sống hiện tại.',
+  'Một nụ cười với người lạ hôm nay có thể là điều đẹp nhất trong ngày của họ.',
+  'Bạn không cần phải hiểu hết mọi cảm xúc của mình, chỉ cần ghi nhận chúng.',
+  'Mỗi sáng thức dậy là một trang mới. Bạn được viết lại từ đầu.',
+  'Nghỉ giữa giờ không phải là lười. Não cũng cần được thở.',
+  'Bạn đã đủ tốt, ngay từ bây giờ.',
+  'Có những câu trả lời chỉ đến khi bạn thôi vội vàng.',
+  'Nếu hôm nay khó khăn, hãy nhớ rằng nó chỉ là một ngày, không phải cả cuộc đời.',
+  'Hãy để căn phòng gọn gàng hơn một chút, tâm trí cũng sẽ nhẹ hơn một chút.',
+  'Lời khen bạn dành cho người khác, thử dành cho chính mình một lần xem.',
+  'Bạn đang làm tốt hơn bạn tưởng. Thật đó.',
+  'Đôi khi buông bớt cũng là một cách để bước tiếp.',
+  'Một bài hát yêu thích có thể là chiếc ô che cho bạn qua cơn mưa.',
+  'Khu vườn nào cũng có cỏ dại. Điều quan trọng là bạn vẫn chăm hoa.',
+  'Bạn đáng được ngủ ngon tối nay. Tắt đèn sớm một chút nhé.',
+  'Những gì bạn học hôm nay sẽ nảy mầm vào lúc bạn không ngờ tới.',
+  'Không ai bắt bạn phải ổn mọi lúc.',
+  'Hãy cảm ơn đôi chân đã đưa bạn đi qua bao nhiêu giảng đường.',
+  'Mỗi lời động viên bạn gửi đi đều quay về theo cách nào đó.',
+  'Điều bạn đang trải qua là thật, và cách bạn vượt qua nó cũng thật đáng nể.',
+  'Bạn không phải gánh mọi kỳ vọng. Chọn những điều thật sự quan trọng với bạn thôi.',
+  'Cuối tuần này, dành cho mình một buổi không deadline nhé.',
+  'Gió có thổi mạnh thì rễ càng bám sâu. Bạn cũng đang lớn lên như vậy.',
+  'Bạn là một phần đáng quý của khu vườn này.',
+  'Mỗi ngày bạn chọn tiếp tục là một ngày bạn dũng cảm.',
+  'Hôm nay, hãy làm một điều tử tế cho chính mình trước tiên.'
+];
 
 /* ---------------- Tài khoản ---------------- */
 

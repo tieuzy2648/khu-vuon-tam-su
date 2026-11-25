@@ -235,7 +235,50 @@ body{overflow-x:clip}
   .giay-ghim:hover{transform:rotate(0) translateY(-5px) scale(1.02);box-shadow:0 20px 30px -22px var(--la-dam);z-index:1}
 }
 .giay-ghim{transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
-.the-cam-xuc[aria-pressed="true"] svg{animation:nhun .7s ease}
+/* Chọn cảm xúc: biểu tượng phóng to rồi bồng bềnh nhẹ */
+.the-cam-xuc{position:relative;overflow:hidden}
+.the-cam-xuc svg{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.the-cam-xuc[aria-pressed="true"] svg{animation:chon-cx .7s cubic-bezier(.3,1.4,.5,1) forwards,phap-phoi 3.2s ease-in-out .7s infinite}
+@keyframes chon-cx{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-8deg)}75%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1.18)}}
+@keyframes phap-phoi{0%,100%{transform:scale(1.18) translateY(0) rotate(0)}50%{transform:scale(1.18) translateY(-3px) rotate(3deg)}}
+#bieu-tuong-cam-xuc svg{animation:hien-bieu-tuong .6s cubic-bezier(.3,1.6,.5,1) both,phap-phoi-nho 3.4s ease-in-out .6s infinite}
+@keyframes hien-bieu-tuong{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes phap-phoi-nho{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(2deg)}}
+
+/* Nút: hover và bấm mềm mại, gợn sóng nhẹ nơi chạm */
+.nut{position:relative;overflow:hidden;transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .3s ease,transform .3s cubic-bezier(.3,1.4,.5,1)}
+@media (hover:hover){
+  .nut-chinh:hover{box-shadow:0 12px 24px -14px var(--la-dam)}
+  .nut-phu:hover{box-shadow:0 10px 20px -16px var(--la-dam)}
+}
+.nut:active{transform:scale(.96);transition-duration:.12s}
+.gon-song{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.2;transform:scale(0);animation:gon-song .65s ease-out forwards}
+@keyframes gon-song{to{transform:scale(1);opacity:0}}
+
+/* Đom đóm: đốm sáng nhỏ trôi chậm ở nền, không bắt sự kiện chuột */
+.co-dom-dom{position:relative}
+.co-dom-dom > .khung{position:relative;z-index:1}
+.dom-dom{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.dom-dom i{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#FFF8D2 0%,#FFE27A 45%,rgba(255,226,122,0) 72%);box-shadow:0 0 12px 4px rgba(255,205,80,.32);opacity:0;will-change:transform,opacity;animation:dom-bay var(--t,18s) ease-in-out infinite alternate,dom-sang var(--s,4s) ease-in-out infinite;animation-delay:var(--d,0s),var(--d2,0s)}
+@keyframes dom-bay{0%{transform:translate(0,0)}33%{transform:translate(var(--x1),var(--y1))}66%{transform:translate(var(--x2),var(--y2))}100%{transform:translate(var(--x3),var(--y3))}}
+@keyframes dom-sang{0%,100%{opacity:.08}50%{opacity:.85}}
+
+/* Câu nói mỗi ngày: hiện từng chữ */
+.chu-hien{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(3px);animation:chu-hien .75s ease forwards}
+@keyframes chu-hien{to{opacity:1;transform:none;filter:blur(0)}}
+
+/* Gửi thư: phong bì đóng lại rồi bay lên */
+.lop-phong-bi{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:95}
+.lop-phong-bi svg{width:min(230px,58vw);height:auto;overflow:visible;filter:drop-shadow(0 18px 28px rgba(62,58,50,.22));animation:pb-bay 1.9s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes pb-bay{0%{opacity:0;transform:translateY(18px) scale(.9)}12%{opacity:1;transform:none}62%{opacity:1;transform:none}100%{opacity:0;transform:translate(min(26vw,220px),-40vh) rotate(14deg) scale(.32)}}
+.lop-phong-bi .pb-thu{animation:pb-thu-vao .5s cubic-bezier(.5,0,.5,1) .15s both}
+@keyframes pb-thu-vao{from{transform:translateY(-84px)}to{transform:none}}
+.lop-phong-bi .pb-nap-sau{transform-box:fill-box;transform-origin:50% 100%;animation:pb-gap .2s ease-in .66s both}
+@keyframes pb-gap{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.lop-phong-bi .pb-nap{transform-box:fill-box;transform-origin:50% 0;animation:pb-dong .28s cubic-bezier(.3,1.5,.5,1) .86s both}
+@keyframes pb-dong{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lop-phong-bi .pb-dau{transform-box:fill-box;transform-origin:center;animation:pb-dau .32s cubic-bezier(.3,1.8,.5,1) 1.1s both}
+@keyframes pb-dau{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes nhun{0%,100%{transform:none}30%{transform:translateY(-8px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}80%{transform:translateY(-3px)}}
 @keyframes xoay{to{transform:rotate(360deg)}}
 @keyframes bap-benh{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -247,10 +290,11 @@ body{overflow-x:clip}
 
 /* Cánh hoa rơi ở phần chào mừng */
 .chao{position:relative;overflow:hidden}
-.canh-hoa-roi{position:absolute;inset:0;pointer-events:none;z-index:0}
+.canh-hoa-roi{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .chao .khung{position:relative;z-index:1}
-.canh-hoa-roi i{position:absolute;top:-30px;width:14px;height:14px;border-radius:70% 0 70% 0;opacity:.75;animation:roi linear infinite}
-@keyframes roi{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(var(--troi-x,60px),110vh) rotate(540deg)}}
+.canh-hoa-roi i{position:absolute;top:-30px;width:14px;height:14px;border-radius:70% 0 70% 0;opacity:.7;will-change:transform;animation:roi linear infinite}
+/* rơi chậm và đung đưa qua lại như cánh hoa thật */
+@keyframes roi{0%{transform:translate(0,-20px) rotate(0)}25%{transform:translate(calc(var(--troi-x,60px) * .55),26vh) rotate(130deg)}50%{transform:translate(calc(var(--troi-x,60px) * -.25),55vh) rotate(270deg)}75%{transform:translate(calc(var(--troi-x,60px) * .8),83vh) rotate(400deg)}100%{transform:translate(var(--troi-x,60px),110vh) rotate(540deg)}}
 .minh-hoa .lac-lu{transform-box:fill-box;transform-origin:50% 100%;animation:dung-dua 4s ease-in-out infinite}
 .minh-hoa .lac-lu.cham{animation-duration:5.2s;animation-delay:-1.4s}
 .minh-hoa .phong-bi{animation:bap-benh 4.5s ease-in-out infinite}
@@ -418,7 +462,6 @@ details.mo-rong[open] summary{margin-bottom:12px}
 /* Lưu mã */
 .o-ma.nhac{animation:nhac-ma 1s ease 2}
 @keyframes nhac-ma{0%,100%{box-shadow:0 0 0 0 rgba(201,63,110,0)}50%{box-shadow:0 0 0 6px rgba(201,63,110,.35)}}
-.o-4-ky-tu{font-family:ui-monospace,Consolas,monospace;font-size:1.4rem!important;letter-spacing:.4em;text-align:center;text-transform:uppercase;max-width:200px}
 
 /* Thông báo nhỏ */
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--la-dam-dam);color:var(--kem);padding:12px 20px;border-radius:999px;font-size:.92rem;z-index:100;box-shadow:0 14px 30px -12px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.3,1.5,.5,1),visibility 0s .35s;max-width:calc(100vw - 32px);text-align:center}
@@ -451,9 +494,11 @@ details.mo-rong[open] summary{margin-bottom:12px}
   .khung{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .thanh-dh .khung{height:64px;gap:10px}
   .menu{top:64px}
-  .luoi-cam-xuc{grid-template-columns:1fr;gap:12px}
-  .the-cam-xuc{padding:14px 16px}
+  .luoi-cam-xuc{grid-template-columns:1fr 1fr;gap:10px}
+  .the-cam-xuc{flex-direction:column;text-align:center;gap:8px;padding:16px 10px}
   .the-cam-xuc svg{width:48px;height:48px}
+  .the-cam-xuc b{font-size:1.08rem}
+  .the-cam-xuc span{font-size:.86rem}
   .lua-chon.hai-cot{grid-template-columns:1fr}
   .noi-dung-hop{padding:24px 18px calc(20px + env(safe-area-inset-bottom,0px))}
   .giay-nhan{padding:40px 22px 24px}
@@ -603,6 +648,30 @@ details.mo-rong[open] summary{margin-bottom:12px}
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E6EBDF"/><path d="M16 46h32" stroke="#DCCFC0" stroke-width="3" stroke-linecap="round"/><path d="M32 46V30" stroke="#536B56" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32c-8 0-11-5-11-11 7 0 11 4 11 11z" fill="#A9B99D"/><path d="M32 36c7 0 10-4 10-9-6 0-10 3-10 9z" fill="#536B56"/></svg>
         <span><b>Đâm chồi</b><span>Tôi đang cố gắng từng ngày.</span></span>
       </button>
+      <button class="the-cam-xuc" type="button" aria-pressed="false" data-cam-xuc="co-don">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E6EBDF"/><path d="M16 48h32" stroke="#DCCFC0" stroke-width="3" stroke-linecap="round"/><path d="M32 48V27" stroke="#536B56" stroke-width="2.4" stroke-linecap="round"/><path d="M32 41c-6 0-9-3-9-8 5 0 9 3 9 8z" fill="#A9B99D"/><g fill="#FFFDF6" stroke="#DCCFC0" stroke-width="1.6"><circle cx="32" cy="15" r="5"/><circle cx="38.5" cy="20.5" r="5"/><circle cx="25.5" cy="20.5" r="5"/><circle cx="36" cy="27.5" r="4.6"/><circle cx="28" cy="27.5" r="4.6"/></g><circle cx="32" cy="22" r="4" fill="#536B56"/></svg>
+        <span><b>Hoa lẻ bóng</b><span>Tôi thấy cô đơn.</span></span>
+      </button>
+      <button class="the-cam-xuc" type="button" aria-pressed="false" data-cam-xuc="lo-au">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EFE8DE"/><circle cx="40" cy="22" r="8" fill="#DCCFC0" opacity=".75"/><g stroke="#536B56" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M14 31h20M40 31h10"/><path d="M18 39h10M34 39h14"/><path d="M14 47h24M44 47h6"/></g></svg>
+        <span><b>Sương mù</b><span>Tôi đang lo lắng, bất an.</span></span>
+      </button>
+      <button class="the-cam-xuc" type="button" aria-pressed="false" data-cam-xuc="ap-luc">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EFE8DE"/><circle cx="32" cy="26" r="9" fill="#DCCFC0" stroke="#536B56" stroke-width="2"/><g stroke="#536B56" stroke-width="2.6" stroke-linecap="round"><path d="M32 9v5M32 38v3M15 26h5M44 26h5M20 14l3 3M44 14l-3 3"/></g><path d="M16 48c3-3 5 3 8 0s5 3 8 0 5 3 8 0 5 3 8 0" stroke="#A9B99D" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <span><b>Nắng gắt</b><span>Tôi thấy áp lực, quá tải.</span></span>
+      </button>
+      <button class="the-cam-xuc" type="button" aria-pressed="false" data-cam-xuc="nho-nha">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E6EBDF"/><path d="M24 47V33l12-10 12 10v14z" fill="#FFFDF6" stroke="#536B56" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 44c-3-2-5-3.6-5-5.6a2.5 2.5 0 0 1 5-.6 2.5 2.5 0 0 1 5 .6c0 2-2 3.6-5 5.6z" fill="#A9B99D"/><path d="M9 26c4-3 8 0 12-2M8 34c3-2 7 0 10-1" stroke="#A9B99D" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        <span><b>Gió mùa</b><span>Tôi đang nhớ nhà.</span></span>
+      </button>
+      <button class="the-cam-xuc" type="button" aria-pressed="false" data-cam-xuc="biet-on">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#EFE8DE"/><g fill="none" stroke-linecap="round" stroke-width="3.2"><path d="M14 45a18 18 0 0 1 36 0" stroke="#536B56"/><path d="M19 45a13 13 0 0 1 26 0" stroke="#A9B99D"/><path d="M24 45a8 8 0 0 1 16 0" stroke="#DCCFC0"/></g><path d="M10 47h10M44 47h10" stroke="#FFFDF6" stroke-width="5" stroke-linecap="round"/></svg>
+        <span><b>Cầu vồng</b><span>Tôi thấy biết ơn.</span></span>
+      </button>
+      <button class="the-cam-xuc" type="button" aria-pressed="false" data-cam-xuc="trong-rong">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E6EBDF"/><path d="M13 20c10 2 20 0 31-6" stroke="#536B56" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 31c-4-4-3-8 1-10 3 4 3 7-1 10z" fill="#DCCFC0"/><path d="M39 40c-5-2-6-6-3-9 4 2 5 6 3 9z" fill="#A9B99D"/><path d="M27 51c-4-3-4-7 0-9 3 3 3 6 0 9z" fill="#DCCFC0"/></svg>
+        <span><b>Lá rụng</b><span>Tôi thấy trống rỗng, chẳng thiết làm gì.</span></span>
+      </button>
     </div>
     <p class="ghi-chu-nho">Lựa chọn của bạn chỉ dành cho riêng bạn lúc này. Khu vườn không lưu lại và không đánh giá cảm xúc của bạn.</p>
   </div>
@@ -651,7 +720,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
       <div class="vuon-chu">
         <span class="nhan-nho">Hòm thư tâm sự</span>
         <h2 id="td-hom-thu">Khu vườn nhỏ của riêng bạn</h2>
-        <p>Bấm <b>Cất thư</b> để gửi điều bạn muốn kể. Bấm <b>Lấy thư</b> để mở lại những lá thư bạn đã gửi và lời hồi đáp khu vườn gửi lại, như một cuốn nhật ký nhỏ.</p>
+        <p>Bấm <b>Gửi thư</b> để kể điều bạn muốn chia sẻ. Bấm <b>Lấy thư</b> để mở lại những lá thư bạn đã gửi và lời hồi đáp khu vườn gửi lại, như một cuốn nhật ký nhỏ.</p>
       </div>
 
       <svg class="canh-vuon" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Một khu vườn đầy nắng, hoa và bướm, ở giữa là chiếc hòm thư màu hồng">
@@ -784,10 +853,10 @@ details.mo-rong[open] summary{margin-bottom:12px}
       <div class="dieu-khien-vuon">
         <div class="hang-nut">
           <button class="nut nut-vuon nut-lay" type="button" id="nut-lay-thu"><svg aria-hidden="true"><use href="#i-thu"/></svg>Lấy thư</button>
-          <button class="nut nut-vuon nut-cat" type="button" id="nut-cat-thu"><svg aria-hidden="true"><use href="#i-but"/></svg>Cất thư</button>
+          <button class="nut nut-vuon nut-cat" type="button" id="nut-cat-thu"><svg aria-hidden="true"><use href="#i-but"/></svg>Gửi thư</button>
         </div>
         <p class="trang-thai-vuon" id="trang-thai-vuon" aria-live="polite">Đăng nhập để hòm thư nhớ giúp bạn mọi lá thư đã gửi và nhận.</p>
-        <p class="lien-ket-phu">Không cần tài khoản vẫn cất thư ẩn danh được. <button class="nut-chu" type="button" data-mo="hop-cach-hoat-dong">Hòm thư hoạt động thế nào?</button></p>
+        <p class="lien-ket-phu">Không cần tài khoản vẫn gửi thư ẩn danh được. <button class="nut-chu" type="button" data-mo="hop-cach-hoat-dong">Hòm thư hoạt động thế nào?</button></p>
       </div>
     </div>
   </div>
@@ -943,19 +1012,10 @@ details.mo-rong[open] summary{margin-bottom:12px}
       <div class="lua-chon" id="nhom-mong-muon">
         <label><input type="radio" name="mongMuon" value="Mình chỉ muốn chia sẻ, không cần hồi đáp">Mình chỉ muốn chia sẻ, không cần hồi đáp.</label>
         <label><input type="radio" name="mongMuon" value="Mình muốn nhận một lời động viên">Mình muốn nhận một lời động viên.</label>
-        <label><input type="radio" name="mongMuon" value="Mình muốn nhận một vài gợi ý">Mình muốn nhận một vài gợi ý.</label>
-        <label><input type="radio" name="mongMuon" value="Mình muốn được giới thiệu nguồn hỗ trợ phù hợp">Mình muốn được giới thiệu nguồn hỗ trợ phù hợp.</label>
+        <label><input type="radio" name="mongMuon" value="Mình muốn nhận được lời khuyên">Mình muốn nhận được lời khuyên.</label>
+        <label><input type="radio" name="mongMuon" value="Mình muốn nhận được sự đồng cảm">Mình muốn nhận được sự đồng cảm.</label>
       </div>
       <span class="bao-loi" id="loi-mong-muon"></span>
-    </fieldset>
-
-    <fieldset class="truong">
-      <legend>Bạn có muốn nhận phản hồi không?</legend>
-      <div class="lua-chon hai-cot" id="nhom-phan-hoi">
-        <label><input type="radio" name="muonPhanHoi" value="Có">Có</label>
-        <label><input type="radio" name="muonPhanHoi" value="Không">Không</label>
-      </div>
-      <span class="bao-loi" id="loi-phan-hoi"></span>
     </fieldset>
 
     <div class="truong" id="truong-email" hidden>
@@ -987,7 +1047,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
   <div class="noi-dung-hop">
     <div class="dau-hop"><h2 id="td-cach-hoat-dong">Hòm thư hoạt động như thế nào?</h2><button class="nut-dong" type="button" data-dong aria-label="Đóng">×</button></div>
     <ol class="cac-buoc">
-      <li><span><b>Bạn bấm Cất thư và viết.</b>Viết điều bạn muốn kể, chọn mong muốn của mình và giữ lại một mã thư riêng.</span></li>
+      <li><span><b>Bạn bấm Gửi thư và viết.</b>Viết điều bạn muốn kể, chọn mong muốn của mình và giữ lại một mã thư riêng.</span></li>
       <li><span><b>Khu vườn nhỏ tiếp nhận thư.</b>Thư được lưu riêng tư, chỉ thành viên được phân quyền mới đọc được.</span></li>
       <li><span><b>Nhóm xem xét và chuẩn bị phản hồi phù hợp.</b>Lời hồi đáp có thể kèm một podcast hoặc một bài hát dành riêng cho bạn. Nếu bạn chọn chỉ muốn chia sẻ, thư sẽ được đọc và trân trọng mà không cần hồi đáp.</span></li>
       <li><span><b>Bạn bấm Lấy thư để đọc lại.</b>Nếu đã đăng nhập, mọi lá thư và lời hồi đáp nằm sẵn trong hòm thư của bạn như một cuốn nhật ký. Nếu gửi ẩn danh, bạn nhập mã ở mục Tra cứu thư.</span></li>
@@ -1017,17 +1077,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
 <dialog id="hop-luu-ma" aria-labelledby="td-luu-ma" data-giu-mo>
   <form class="noi-dung-hop" id="form-luu-ma" novalidate>
     <div class="dau-hop"><h2 id="td-luu-ma">Bạn đã lưu mã thư chưa?</h2></div>
-    <div id="buoc-luu-1">
-      <p>Mã thư là chìa khóa để mở lời hồi đáp. Nếu đóng cửa sổ này mà chưa lưu, khu vườn <b>không thể tìm lại mã</b> giúp bạn.</p>
-    </div>
-    <div id="buoc-luu-2" hidden>
-      <p>Kiểm tra lần cuối nhé: hãy gõ <b>4 ký tự cuối</b> của mã thư mà bạn vừa lưu.</p>
-      <div class="truong" style="margin-top:14px">
-        <label for="o-4-ky-tu" class="an-di">4 ký tự cuối của mã thư</label>
-        <input type="text" id="o-4-ky-tu" class="o-4-ky-tu" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="loi-4-ky-tu">
-        <span class="bao-loi" id="loi-4-ky-tu"></span>
-      </div>
-    </div>
+    <p>Mã thư là chìa khóa để mở lời hồi đáp. Nếu đóng cửa sổ này mà chưa lưu, khu vườn <b>không thể tìm lại mã</b> giúp bạn.</p>
     <div class="chan-hop">
       <button class="nut nut-phu" type="button" id="nut-chua-luu">Chưa, để mình lưu</button>
       <button class="nut nut-chinh" type="submit" id="nut-da-luu">Mình lưu rồi</button>
@@ -1205,7 +1255,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
       </form>
     </details>
     <div class="chan-hop">
-      <button class="nut nut-phu" type="button" id="nut-nk-viet">Cất thêm một lá thư</button>
+      <button class="nut nut-phu" type="button" id="nut-nk-viet">Gửi thêm một lá thư</button>
       <button class="nut nut-chinh" type="button" data-dong>Đóng hòm thư</button>
     </div>
   </div>
@@ -1219,7 +1269,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
     <section><h3>Khu vườn lưu những gì</h3>
       <ul>
         <li>Nội dung thư, chủ đề, mong muốn của bạn và lựa chọn có nhận phản hồi hay không.</li>
-        <li>Email, chỉ khi bạn tự nguyện điền và chọn muốn nhận phản hồi.</li>
+        <li>Email, chỉ khi bạn tự nguyện điền và mong muốn nhận hồi đáp.</li>
         <li>Thời điểm gửi thư.</li>
         <li>Mã thư được lưu dưới dạng mã hóa một chiều, nên người quản lý bảng dữ liệu cũng không đọc được mã gốc của bạn.</li>
         <li>Nếu bạn tạo tài khoản: tên đăng nhập, biệt danh, ngày tạo và lần đăng nhập gần nhất. Mật khẩu và mã khôi phục chỉ lưu dạng mã hóa một chiều.</li>
@@ -1439,7 +1489,13 @@ details.mo-rong[open] summary{margin-bottom:12px}
     'nhieu-may': { ten: 'Nhiều mây', loi: 'Không phải ngày nào chúng ta cũng cần tràn đầy năng lượng. Nếu hôm nay bạn cảm thấy mệt mỏi, hãy cho mình một chút thời gian nghỉ ngơi. Bạn không cần phải giải quyết mọi thứ ngay lập tức.' },
     'mua-nhe': { ten: 'Mưa nhẹ', loi: 'Buồn cũng là một phần rất con người. Bạn không cần phải gượng cười. Hãy để cơn mưa này đi qua theo nhịp của nó, và nhớ rằng sau mưa, cây cỏ thường xanh hơn.' },
     'giong-bao': { ten: 'Giông bão', loi: 'Khi mọi thứ rối bời, hãy thử dừng lại vài nhịp thở thật chậm. Bạn không cần gỡ hết mọi nút thắt ngay bây giờ, chỉ cần bắt đầu từ một điều nhỏ nhất. Bạn cũng không phải đi qua cơn giông này một mình.', hoTro: true },
-    'dam-choi': { ten: 'Đâm chồi', loi: 'Mỗi ngày cố gắng là một chồi non đang lớn, dù đôi khi bạn chưa thấy rõ. Hãy tự hào về những bước nhỏ của mình, vì chúng đang đưa bạn đi xa hơn bạn nghĩ.' }
+    'dam-choi': { ten: 'Đâm chồi', loi: 'Mỗi ngày cố gắng là một chồi non đang lớn, dù đôi khi bạn chưa thấy rõ. Hãy tự hào về những bước nhỏ của mình, vì chúng đang đưa bạn đi xa hơn bạn nghĩ.' },
+    'co-don': { ten: 'Hoa lẻ bóng', loi: 'Cô đơn không có nghĩa là bạn kém thú vị hay không được yêu thương. Có những mùa khu vườn chỉ nở một bông hoa, và bông hoa ấy vẫn rất đẹp. Nếu được, hãy thử nhắn cho một người bạn cũ, hoặc viết cho khu vườn một lá thư nhé. Ở đây luôn có người lắng nghe bạn.' },
+    'lo-au': { ten: 'Sương mù', loi: 'Khi sương mù phủ kín, mình chỉ cần nhìn rõ vài bước chân trước mặt thôi. Hãy thử hít vào bốn nhịp, giữ bốn nhịp, thở ra bốn nhịp. Viết ra điều đang khiến bạn lo cũng giúp nó bớt mờ mịt hơn đó.' },
+    'ap-luc': { ten: 'Nắng gắt', loi: 'Nắng gắt quá thì cây cũng cần bóng râm. Bạn không cần làm xong mọi việc trong hôm nay. Thử chọn ra một việc quan trọng nhất, làm xong nó, rồi cho mình nghỉ một chút nhé.' },
+    'nho-nha': { ten: 'Gió mùa', loi: 'Nhớ nhà là vì ở đó có những người thương bạn. Một cuộc gọi về nhà, một món ăn quen, hay một bài hát cũ đều có thể mang nhà đến gần hơn. Và nơi đây cũng đang dần trở thành một góc nhỏ của bạn.' },
+    'biet-on': { ten: 'Cầu vồng', loi: 'Thật đẹp khi bạn nhìn thấy cầu vồng sau mưa. Hãy thử ghi lại ba điều nhỏ khiến bạn biết ơn hôm nay, hoặc nói lời cảm ơn với một người đã giúp bạn. Niềm biết ơn sẽ tưới mát khu vườn lâu hơn bạn nghĩ.' },
+    'trong-rong': { ten: 'Lá rụng', loi: 'Có những ngày mọi thứ như nhạt màu và bạn chẳng thiết làm gì cả. Cây cũng có mùa rụng lá để nghỉ ngơi. Hãy làm một việc thật nhỏ thôi: uống một cốc nước, ra ngoài hít thở, nhắn cho một người bạn. Nếu cảm giác này kéo dài nhiều ngày, hãy tìm đến người bạn tin tưởng hoặc chuyên viên tâm lý nhé.' }
   };
   var luoi = $('luoi-cam-xuc');
   luoi.addEventListener('click', function (e) {
@@ -1514,19 +1570,56 @@ details.mo-rong[open] summary{margin-bottom:12px}
     }
     return tuiLoiNhan.pop();
   }
-  function hienLoiNhan() {
-    oLoiNhan.textContent = LOI_NHAN[loiDangHien];
+  var daThayLoiNhan = false, daDoiLoiNhan = false;
+  // Hiện chữ nhẹ nhàng: từng từ mờ dần vào
+  function hienChuTuTu(el, chu) {
+    if (giamChuyenDong()) { el.textContent = chu; return; }
+    el.textContent = '';
+    chu.split(' ').forEach(function (tu, i) {
+      if (i) el.appendChild(document.createTextNode(' '));
+      var s = taoPhanTu('span', 'chu-hien', tu);
+      s.style.animationDelay = Math.min(i * 70, 1800) + 'ms';
+      el.appendChild(s);
+    });
+  }
+  function hienLoiNhan(hieuUng) {
+    if (hieuUng) hienChuTuTu(oLoiNhan, LOI_NHAN[loiDangHien]); else oLoiNhan.textContent = LOI_NHAN[loiDangHien];
     $('nhan-loi-nhan').textContent = loiDangHien === loiHomNay ? 'Lời nhắn hôm nay · ' + ngayHomNay() : 'Thêm một lời nhắn cho bạn';
     $('so-loi-nhan').textContent = (loiDangHien + 1) + ' / ' + LOI_NHAN.length;
   }
-  hienLoiNhan();
+  hienLoiNhan(false);
+  // Lần đầu cuộn tới mới chạy hiệu ứng hiện chữ, để người đọc kịp thấy
+  if ('IntersectionObserver' in window && !giamChuyenDong()) {
+    var quanSatLoiNhan = new IntersectionObserver(function (ds) {
+      if (!ds[0].isIntersecting) return;
+      quanSatLoiNhan.disconnect();
+      daThayLoiNhan = true;
+      hienLoiNhan(true);
+    }, { threshold: 0.6 });
+    quanSatLoiNhan.observe(oLoiNhan);
+  } else daThayLoiNhan = true;
   $('nut-loi-nhan-khac').addEventListener('click', function () {
+    daDoiLoiNhan = true;
     loiDangHien = rutLoiNhan();
     var giay = oLoiNhan.closest('.giay-nhan');
     giay.classList.remove('lat'); void giay.offsetWidth; giay.classList.add('lat');
     oLoiNhan.classList.add('dang-doi');
-    setTimeout(function () { hienLoiNhan(); oLoiNhan.classList.remove('dang-doi'); }, 260);
+    setTimeout(function () { hienLoiNhan(true); oLoiNhan.classList.remove('dang-doi'); }, 260);
   });
+  // Lấy danh sách lời nhắn nhóm tự cập nhật trong trang tính "Lời nhắn mỗi ngày".
+  // Lỗi hoặc trang trống thì giữ danh sách có sẵn ở trên.
+  function taiLoiNhanNgay() {
+    if (XEM_THU) return;
+    goiMayChu({ hanhDong: 'loinhanngay' }).then(function (kq) {
+      if (!kq || !kq.ok || !kq.loiNhan || !kq.loiNhan.length) return;
+      LOI_NHAN.length = 0;
+      kq.loiNhan.forEach(function (s) { LOI_NHAN.push(String(s)); });
+      loiHomNay = soNgay() % LOI_NHAN.length;
+      tuiLoiNhan = [];
+      if (!daDoiLoiNhan) { loiDangHien = loiHomNay; hienLoiNhan(daThayLoiNhan); }
+      else loiDangHien = Math.min(loiDangHien, LOI_NHAN.length - 1);
+    }).catch(boQua);
+  }
 
   /* ---------- Từ ngữ nguy hiểm ---------- */
   // Giống hệt danh sách trong Code.gs. So khớp trên chữ đã bỏ dấu, nên bắt được cả "muon chet", "ko muon song"...
@@ -2039,7 +2132,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
       trong.appendChild(taoPhanTu('p', null, thu.length
         ? 'Chưa có lá thư nào trong mục này.'
         : 'Hòm thư còn trống. Lá thư đầu tiên bạn cất sẽ nằm ở đây, cùng lời hồi đáp khu vườn gửi lại.'));
-      if (!thu.length) trong.appendChild(taoNut('Cất lá thư đầu tiên', 'nut nut-chinh', function () { dongHop($('hop-nhat-ky')); moFormThu(); }));
+      if (!thu.length) trong.appendChild(taoNut('Gửi lá thư đầu tiên', 'nut nut-chinh', function () { dongHop($('hop-nhat-ky')); moFormThu(); }));
       ds.appendChild(trong);
     } else {
       loc1.forEach(function (t) { ds.appendChild(taoMucThu(t)); });
@@ -2115,18 +2208,13 @@ details.mo-rong[open] summary{margin-bottom:12px}
     $('dem-ky-tu').textContent = oNoiDung.value.length + ' / 5000';
     if (oNoiDung.value.trim()) xoaLoi(oNoiDung, 'loi-noi-dung');
   });
+  // Không còn hỏi "có muốn nhận phản hồi": chọn "chỉ muốn chia sẻ" nghĩa là không cần hồi đáp
+  function muonPhanHoiTheo(mongMuon) { return !mongMuon ? '' : (mongMuon.indexOf('không cần hồi đáp') >= 0 ? 'Không' : 'Có'); }
   form.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.name === 'mongMuon' && t.value.indexOf('không cần hồi đáp') >= 0) {
-      form.querySelector('input[name=muonPhanHoi][value="Không"]').checked = true;
-    }
-    if (t.name === 'muonPhanHoi' || t.name === 'mongMuon') {
-      var co = (form.querySelector('input[name=muonPhanHoi]:checked') || {}).value === 'Có';
-      $('truong-email').hidden = !co;
-    }
+    if (t.name === 'mongMuon') $('truong-email').hidden = muonPhanHoiTheo(t.value) !== 'Có';
     if (t.name === 'chuDe') xoaLoiNhom('nhom-chu-de', 'loi-chu-de');
     if (t.name === 'mongMuon') xoaLoiNhom('nhom-mong-muon', 'loi-mong-muon');
-    if (t.name === 'muonPhanHoi' || t.name === 'mongMuon') xoaLoiNhom('nhom-phan-hoi', 'loi-phan-hoi');
   });
   oMa.addEventListener('input', function () { if (!kiemTraMa(chuanHoaMa(oMa.value))) xoaLoi(oMa, 'loi-ma'); });
   $('nut-tao-ma').addEventListener('click', function () {
@@ -2147,10 +2235,9 @@ details.mo-rong[open] summary{margin-bottom:12px}
     function ghi(o) { if (!dauTien) dauTien = o; }
     var noiDung = oNoiDung.value.trim();
     if (!noiDung) { datLoi(oNoiDung, 'loi-noi-dung', 'Bạn chưa viết gì. Chỉ cần vài dòng thôi cũng được.'); ghi(oNoiDung); }
-    var chuDe = giaTriChon('chuDe'), mongMuon = giaTriChon('mongMuon'), muonPhanHoi = giaTriChon('muonPhanHoi');
+    var chuDe = giaTriChon('chuDe'), mongMuon = giaTriChon('mongMuon'), muonPhanHoi = muonPhanHoiTheo(mongMuon);
     if (!chuDe) { datLoiNhom('nhom-chu-de', 'loi-chu-de', 'Hãy chọn một chủ đề gần nhất với điều bạn muốn kể.'); ghi(form.querySelector('input[name=chuDe]')); }
     if (!mongMuon) { datLoiNhom('nhom-mong-muon', 'loi-mong-muon', 'Hãy cho khu vườn biết bạn mong muốn điều gì.'); ghi(form.querySelector('input[name=mongMuon]')); }
-    if (!muonPhanHoi) { datLoiNhom('nhom-phan-hoi', 'loi-phan-hoi', 'Hãy chọn Có hoặc Không.'); ghi(form.querySelector('input[name=muonPhanHoi]')); }
     var email = muonPhanHoi === 'Có' ? oEmail.value.trim() : '';
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { datLoi(oEmail, 'loi-email', 'Email chưa đúng định dạng, ví dụ: tenban@gmail.com. Bạn cũng có thể để trống.'); ghi(oEmail); }
     else xoaLoi(oEmail, 'loi-email');
@@ -2170,7 +2257,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
   function guiXong(ma, xemTruoc, trongHop) {
     dangHoatCanh = true;
     dongHop($('hop-gui-thu'));
-    hoatCanhCatThu().then(function () { hienThanhCong(ma, xemTruoc, trongHop); });
+    phongBiDongLai().then(hoatCanhCatThu).then(function () { hienThanhCong(ma, xemTruoc, trongHop); });
   }
 
   form.addEventListener('submit', function (e) {
@@ -2191,7 +2278,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
     if (phien) duLieu.token = phien.token;
 
     var nut = $('nut-gui-thu');
-    nut.disabled = true; nut.textContent = 'Đang cất thư…';
+    nut.disabled = true; nut.textContent = 'Đang gửi thư…';
     goiMayChu(duLieu).then(function (kq) {
       if (kq && kq.ok) {
         lamMoiForm();
@@ -2213,7 +2300,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
   });
 
   /* ---------- Gửi thành công: lưu mã, hỏi lại hai lần ---------- */
-  var maVuaGui = '', daXacNhanMa = true, buocLuu = 1;
+  var maVuaGui = '', daXacNhanMa = true;
   function saoChep(chu, oChon, tb) {
     function chonThuCong() { if (oChon) { oChon.focus(); if (oChon.select) oChon.select(); } tb.textContent = 'Mã đã được bôi đen. Nhấn Ctrl+C (hoặc giữ và chọn Sao chép trên điện thoại) để lưu lại.'; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2247,21 +2334,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
     $('tb-sao-chep').textContent = 'Đã tải tệp ma-thu-mindnest.txt về máy.';
   });
 
-  function datBuocLuu(n) {
-    buocLuu = n;
-    $('buoc-luu-1').hidden = n !== 1;
-    $('buoc-luu-2').hidden = n !== 2;
-    $('td-luu-ma').textContent = n === 1 ? 'Bạn đã lưu mã thư chưa?' : 'Chắc chắn chưa nè?';
-    $('nut-chua-luu').textContent = n === 1 ? 'Chưa, để mình lưu' : 'Để mình xem lại mã';
-    $('nut-da-luu').textContent = n === 1 ? 'Mình lưu rồi' : 'Xác nhận';
-    if (n === 2) {
-      var o = $('o-4-ky-tu');
-      o.value = '';
-      xoaLoi(o, 'loi-4-ky-tu');
-      setTimeout(function () { o.focus(); }, 30);
-    }
-  }
-  function batDauXacNhan() { datBuocLuu(1); moHop('hop-luu-ma', true); }
+  function batDauXacNhan() { moHop('hop-luu-ma', true); }
   function quayLaiLuuMa() {
     dongHop($('hop-luu-ma'));
     var o = $('o-ma-da-gui');
@@ -2279,13 +2352,6 @@ details.mo-rong[open] summary{margin-bottom:12px}
   $('hop-luu-ma').addEventListener('cancel', function (e) { e.preventDefault(); quayLaiLuuMa(); });
   $('form-luu-ma').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (buocLuu === 1) { datBuocLuu(2); return; }
-    var o = $('o-4-ky-tu');
-    if (chuanHoaMa(o.value) !== maVuaGui.slice(-4)) {
-      datLoi(o, 'loi-4-ky-tu', 'Chưa khớp với mã thư. Bạn bấm "Để mình xem lại mã" để kiểm tra nhé.');
-      o.select();
-      return;
-    }
     daXacNhanMa = true;
     dongHop($('hop-luu-ma'));
     dongHop($('hop-thanh-cong'));
@@ -2783,19 +2849,81 @@ details.mo-rong[open] summary{margin-bottom:12px}
   });
 
   /* ---------- Chuyển động: cánh hoa rơi, hiện dần khi cuộn ---------- */
+  /* Gợn sóng nhẹ nơi chạm khi bấm nút (chỉ là lớp trang trí, không ảnh hưởng chức năng nút) */
+  document.addEventListener('pointerdown', function (e) {
+    if (giamChuyenDong() || e.button > 0) return;
+    var nut = e.target.closest('.nut, .the-cam-xuc');
+    if (!nut || nut.disabled) return;
+    var r = nut.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+    var g = taoPhanTu('span', 'gon-song');
+    g.setAttribute('aria-hidden', 'true');
+    g.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    nut.appendChild(g);
+    setTimeout(function () { g.remove(); }, 700);
+  }, { passive: true });
+
+  /* Gửi thư: phong bì đóng lại rồi bay nhẹ lên, trước khi bay vào hòm thư trong khu vườn */
+  var SVG_PHONG_BI = '<svg viewBox="0 -64 200 200" aria-hidden="true">' +
+    '<path class="pb-nap-sau" d="M3 2L100-58 197 2z" fill="#F3ECE1" stroke="#DCCFC0" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<rect x="2" y="2" width="196" height="128" rx="12" fill="#F3ECE1" stroke="#DCCFC0" stroke-width="2.5"/>' +
+    '<g class="pb-thu"><rect x="20" y="12" width="160" height="104" rx="6" fill="#FFFDF6" stroke="#DCCFC0" stroke-width="2"/>' +
+    '<path d="M40 34h120M40 50h120M40 66h80" stroke="#DCCFC0" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M150 74c0-8 5-13 13-13 0 8-5 13-13 13z" fill="#A9B99D"/></g>' +
+    '<path d="M2 44L100 96 198 44v74a12 12 0 0 1-12 12H14A12 12 0 0 1 2 118z" fill="#FFFDF6" stroke="#DCCFC0" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path class="pb-nap" d="M3 2L100 74 197 2z" fill="#FBF6EE" stroke="#DCCFC0" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<g transform="translate(100 74)"><g class="pb-dau"><circle r="15" fill="#A9B99D"/>' +
+    '<path d="M0 8V-4M0-2c-5 0-7-3-7-7 5 0 7 3 7 7zM0 2c5 0 7-3 7-6-5 0-7 3-7 6z" fill="#536B56" stroke="#536B56" stroke-width="1.6" stroke-linecap="round"/></g></g></svg>';
+  function phongBiDongLai() {
+    if (giamChuyenDong()) return Promise.resolve();
+    var lop = taoPhanTu('div', 'lop-phong-bi');
+    lop.setAttribute('aria-hidden', 'true');
+    lop.innerHTML = SVG_PHONG_BI;
+    document.body.appendChild(lop);
+    return cho(1900).then(function () { lop.remove(); });
+  }
+
   if (!giamChuyenDong()) {
-    var khungHoa = $('canh-hoa-roi'), mauHoa = ['#FF8FB1', '#FFD45C', '#B9A7FF', '#A9B99D', '#FFB8CF'];
-    for (var i = 0; i < 14; i++) {
-      var c = document.createElement('i'), s = 8 + Math.random() * 10;
-      c.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;background:' + mauHoa[i % mauHoa.length] +
-        ';animation-duration:' + (11 + Math.random() * 10).toFixed(1) + 's;animation-delay:' + (-Math.random() * 20).toFixed(1) + 's;--troi-x:' + Math.round(Math.random() * 160 - 80) + 'px';
-      khungHoa.appendChild(c);
+    var diDong = window.matchMedia('(max-width: 560px)').matches;
+    // Cánh hoa rơi thưa ở phần chào mừng và lời tạm biệt
+    var mauHoa = ['#FF8FB1', '#FFD45C', '#B9A7FF', '#A9B99D', '#FFB8CF'];
+    function raiCanhHoa(khungHoa, soLuong) {
+      for (var i = 0; i < soLuong; i++) {
+        var c = document.createElement('i'), s = 8 + Math.random() * 9;
+        c.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;background:' + mauHoa[i % mauHoa.length] +
+          ';animation-duration:' + (14 + Math.random() * 10).toFixed(1) + 's;animation-delay:' + (-Math.random() * 24).toFixed(1) + 's;--troi-x:' + Math.round(Math.random() * 180 - 90) + 'px';
+        khungHoa.appendChild(c);
+      }
     }
+    raiCanhHoa($('canh-hoa-roi'), diDong ? 6 : 10);
+    var tamBiet = $('tam-biet'), hoaCuoi = taoPhanTu('div', 'canh-hoa-roi');
+    hoaCuoi.setAttribute('aria-hidden', 'true');
+    tamBiet.classList.add('co-dom-dom');
+    tamBiet.insertBefore(hoaCuoi, tamBiet.firstChild);
+    raiCanhHoa(hoaCuoi, diDong ? 3 : 5);
+
+    // Đom đóm ở nền các khu vực chính
+    function thaDomDom(vung, soLuong) {
+      vung.classList.add('co-dom-dom');
+      var lop = taoPhanTu('div', 'dom-dom');
+      lop.setAttribute('aria-hidden', 'true');
+      function lech() { return Math.round(Math.random() * 160 - 80) + 'px'; }
+      for (var i = 0; i < soLuong; i++) {
+        var d = taoPhanTu('i');
+        var co = (4 + Math.random() * 4).toFixed(1);
+        d.style.cssText = 'left:' + (4 + Math.random() * 92).toFixed(1) + '%;top:' + (8 + Math.random() * 84).toFixed(1) + '%;width:' + co + 'px;height:' + co + 'px' +
+          ';--t:' + (14 + Math.random() * 12).toFixed(1) + 's;--s:' + (3 + Math.random() * 3).toFixed(1) + 's;--d:' + (-Math.random() * 20).toFixed(1) + 's;--d2:' + (-Math.random() * 6).toFixed(1) + 's' +
+          ';--x1:' + lech() + ';--y1:' + lech() + ';--x2:' + lech() + ';--y2:' + lech() + ';--x3:' + lech() + ';--y3:' + lech();
+        lop.appendChild(d);
+      }
+      vung.insertBefore(lop, vung.firstChild);
+    }
+    ['trang-chu', 'cam-xuc', 'loi-nhan', 'tam-biet'].forEach(function (id) { thaDomDom($(id), diDong ? 4 : 8); });
+
     // Hiện dần khi cuộn tới. Kiểm tra vị trí theo sự kiện cuộn (đơn giản, chạy được ở mọi trình duyệt).
-    var choHien = Array.prototype.slice.call(document.querySelectorAll('.vung .dau-muc, .the-cam-xuc, .chong-giay, .hop-vuon, .form-tra-cuu, .tra-cuu .minh-hoa, .luoi-rieng-tu li, .tam-biet .hang-nut'));
+    var choHien = Array.prototype.slice.call(document.querySelectorAll('.chao-chu > *, .chao .minh-hoa, .vung .dau-muc, .dau-bang .nut, .the-cam-xuc, .chong-giay, .luoi-ghim, .hop-vuon, .form-tra-cuu, .tra-cuu .minh-hoa, .luoi-rieng-tu li, .tam-biet .hang-nut'));
     choHien.forEach(function (el) {
       var cha = el.parentElement;
-      if (cha.classList.contains('luoi-cam-xuc') || cha.classList.contains('luoi-rieng-tu')) {
+      if (cha.classList.contains('luoi-cam-xuc') || cha.classList.contains('luoi-rieng-tu') || cha.classList.contains('chao-chu')) {
         el.style.transitionDelay = (Array.prototype.indexOf.call(cha.children, el) * 70) + 'ms';
       }
       el.classList.add('hien-dan');
@@ -2816,7 +2944,8 @@ details.mo-rong[open] summary{margin-bottom:12px}
     function henKiemHien() { if (!henKiem) henKiem = setTimeout(kiemHien, 80); }
     window.addEventListener('scroll', henKiemHien, { passive: true });
     window.addEventListener('resize', henKiemHien);
-    kiemHien();
+    // đợi hai khung hình để trình duyệt kịp vẽ trạng thái ẩn, nhờ vậy phần đầu trang cũng hiện dần
+    requestAnimationFrame(function () { requestAnimationFrame(kiemHien); });
   }
 
   /* ---------- Khởi động ---------- */
@@ -2824,6 +2953,7 @@ details.mo-rong[open] summary{margin-bottom:12px}
   capNhatGiaoDienTk();
   capNhatThongBao();
   taiBangGhim();
+  taiLoiNhanNgay();
   if (phien) taiHopThu().catch(boQua);
 })();
 </script>
