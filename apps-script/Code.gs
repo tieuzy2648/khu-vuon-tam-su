@@ -31,9 +31,11 @@ var MAU_CAN_CHU_Y = '#FAD9D3';
 
 var CHU_DE = ['Học tập và đại học', 'Tình bạn và các mối quan hệ', 'Cảm xúc cá nhân',
               'Cuộc sống và sự thay đổi', 'Chủ đề khác'];
-var MONG_MUON = ['Mình chỉ muốn chia sẻ, không cần hồi đáp', 'Mình muốn nhận một lời động viên',
+var MONG_MUON = ['Mình chỉ muốn viết ra cho nhẹ lòng, không cần hồi đáp', 'Mình muốn nhận một lá thư lắng nghe',
+                 'Mình muốn được gợi ý nơi hỗ trợ phù hợp',
+                 // các lựa chọn cũ: vẫn nhận để trang web đang mở bản cũ gửi được
+                 'Mình chỉ muốn chia sẻ, không cần hồi đáp', 'Mình muốn nhận một lời động viên',
                  'Mình muốn nhận được lời khuyên', 'Mình muốn nhận được sự đồng cảm',
-                 // hai lựa chọn cũ: vẫn nhận để trang web đang mở bản cũ gửi được
                  'Mình muốn nhận một vài gợi ý', 'Mình muốn được giới thiệu nguồn hỗ trợ phù hợp'];
 
 /* Lời nhắn mỗi ngày (Góc lời nhắn): nhóm tự thêm, sửa, ẩn câu trong trang này */
