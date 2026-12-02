@@ -123,6 +123,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dau-bang .dau-muc{margin-bottom:0}
 .luoi-ghim{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 28px;list-style:none;margin:0;padding:44px 40px 40px;background:var(--hat-giay),#EADFC9;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(150,128,96,.12)}
 .luoi-ghim::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(150,128,96,.4);border-radius:14px;pointer-events:none}
+.nut-xem-them-ghim{display:none}
 .giay-ghim{position:relative;background:var(--mau-giay,#FFFBF0);border:0;border-radius:3px;padding:32px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;min-height:170px;box-shadow:0 8px 16px rgba(80,64,44,.13);transform:rotate(var(--xoay,0deg))}
 .giay-ghim:nth-child(6n+1){--mau-giay:#FFFBF0;--xoay:-2.4deg;--keo:#A9C7B4}
 .giay-ghim:nth-child(6n+2){--mau-giay:#FBF1C9;--xoay:1.8deg;--keo:#CDB9E3}
@@ -731,11 +732,13 @@ html.khoa-cuon{overflow:hidden}
   .khung{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .thanh-dh .khung{height:64px;gap:10px}
   .menu{top:64px}
-  .luoi-cam-xuc{grid-template-columns:1fr 1fr;gap:10px}
-  .the-cam-xuc{flex-direction:column;text-align:center;gap:8px;padding:16px 10px}
-  .the-cam-xuc svg{width:48px;height:48px}
-  .the-cam-xuc b{font-size:1.08rem}
-  .the-cam-xuc span{font-size:.86rem}
+  .luoi-cam-xuc{grid-template-columns:1fr 1fr;gap:8px}
+  .the-cam-xuc{gap:10px;padding:12px 10px;align-items:center}
+  .the-cam-xuc svg{width:34px;height:34px}
+  .the-cam-xuc b{font-size:1rem;line-height:1.3}
+  .the-cam-xuc span{font-size:.8rem;line-height:1.4}
+  .luoi-ghim.thu-gon .giay-ghim:nth-child(n+4){display:none}
+  .nut-xem-them-ghim{display:flex;margin:18px auto 0}
   .lua-chon.hai-cot{grid-template-columns:1fr}
   .noi-dung-hop{padding:24px 18px calc(20px + env(safe-area-inset-bottom,0px))}
   .form-tra-cuu{padding:20px}
@@ -801,7 +804,6 @@ dialog.hop-note{width:min(500px,calc(100% - 24px));background:#F1ECE3}
 .dau-lich b{font:500 4.4rem/1 var(--f-tieu-de);color:var(--la-dam)}
 .gach-lich{width:200px;height:16px;margin:8px 0 6px}
 .to-lich blockquote{margin:0;font:400 1.65rem/1.35 "Patrick Hand",cursive;color:#33302B;overflow-wrap:anywhere}
-.to-lich .chan-giay{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.82rem;color:#6B6255}
 .co-lich{position:absolute;left:0;bottom:0;width:100%;height:60px}
 .sao-lich{position:absolute;right:26px;bottom:36px;width:24px;height:24px}
 .gay-lich{position:absolute;left:0;top:0;width:100%;height:44px;z-index:3}
@@ -1196,7 +1198,7 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
     <div class="chao-chu">
       <span class="nhan-nho">Dành cho sinh viên UEH</span>
       <h1 id="td-chao">Chào bạn, mừng bạn đến với khu vườn nhỏ.</h1>
-      <p>Giữa những ngày học tập và những bộn bề của cuộc sống, đôi khi chúng ta chỉ cần một khoảng không gian nhỏ để dừng lại, lắng nghe chính mình và chia sẻ những điều đang chất chứa trong lòng. Nơi đây luôn chào đón bạn, dù hôm nay khu vườn của bạn đang ngập nắng hay có chút mưa.</p>
+      <p>Một góc nhỏ để dừng lại, lắng nghe chính mình và kể ra những điều khó nói, dù hôm nay trời nắng hay mưa.</p>
       <div class="hang-nut">
         <a class="nut nut-chinh" href="#cam-xuc">Bước vào khu vườn</a>
         <button class="nut nut-phu" type="button" data-mo="hop-gioi-thieu">Tìm hiểu về khu vườn nhỏ</button>
@@ -1204,7 +1206,6 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
     </div>
     <svg class="minh-hoa" viewBox="0 40 480 345" role="img" aria-label="Một phong bì thư nằm giữa những nhành hoa và bãi cỏ nhỏ">
       <ellipse cx="248" cy="352" rx="210" ry="26" fill="#E6EBDF"/>
-      <circle cx="372" cy="92" r="40" fill="#EFE8DE"/>
       <g class="lac-lu">
       <path d="M118 352c-4-60 6-120 30-170" stroke="#536B56" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M140 230c-26-6-40-26-40-50 26 4 40 22 40 50z" fill="#A9B99D"/>
@@ -1309,7 +1310,6 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
         <div class="dau-lich"><span id="thu-lich">Hôm nay</span><b id="ngay-lich">01</b><span id="thang-lich">Tháng 1</span></div>
         <svg class="gach-lich" viewBox="0 0 200 16" aria-hidden="true" focusable="false"><path d="M4 8 C 50 2, 100 14, 196 6" stroke="#D9C7AE" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 6" filter="url(#sap)"/></svg>
         <blockquote id="loi-nhan-hien" aria-live="polite">Bạn không cần phải giỏi mọi thứ ngay từ lần đầu tiên.</blockquote>
-        <div class="chan-giay"><span id="nhan-loi-nhan" class="nhan-hom-nay">Lời nhắn hôm nay</span><span id="so-loi-nhan" aria-hidden="true"></span></div>
         <svg class="co-lich" viewBox="0 0 312 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <g filter="url(#sap)">
             <path d="M0 60 C 60 34, 120 44, 170 40 S 270 30, 312 44 L 312 60 Z" fill="#C8DB98" opacity=".9"/>
@@ -1338,6 +1338,7 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
       <button class="nut nut-chinh" type="button" id="nut-ghim">Ghim một lời nhắn</button>
     </div>
     <ul class="luoi-ghim" id="luoi-ghim" aria-live="polite"></ul>
+    <button class="nut nut-phu nut-xem-them-ghim" type="button" id="nut-xem-them-ghim" aria-controls="luoi-ghim" hidden>Xem thêm lời nhắn</button>
   </div>
 </section>
 
@@ -1445,30 +1446,35 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
 <section class="vung tra-cuu" id="tra-cuu" aria-labelledby="td-tra-cuu" style="padding-top:24px">
   <div class="trang-tri tt-loi-da" aria-hidden="true"><svg viewBox="0 0 300 140"><use href="#loi-da"/></svg></div>
   <div class="khung">
-    <svg class="minh-hoa" viewBox="0 0 360 290" role="img" aria-label="Một phong bì màu kem đang mở, lá thư hồi âm có dòng kẻ nhô lên, cạnh một cành dương xỉ">
-      <ellipse cx="190" cy="272" rx="140" ry="8" fill="#23302A" opacity=".06"/>
+    <svg class="minh-hoa" viewBox="0 0 360 290" role="img" aria-label="Một lá thư gấp có dấu sáp và một chiếc chìa khóa nhỏ đeo thẻ tên, cạnh một cành dương xỉ: mã thư là chìa khóa để mở lời hồi âm">
+      <ellipse cx="196" cy="268" rx="138" ry="8" fill="#23302A" opacity=".06"/>
       <!-- cành dương xỉ nét vẽ (cùng kiểu với khu Hòm thư) -->
       <g fill="none" stroke="#7E9474" stroke-width="1.5" stroke-linecap="round">
         <path d="M40 278C37 232 40 178 62 104"/>
         <path d="M39 260q-14-2-23-14M38 242q-14-2-23-15M38 224q-13-2-21-15M39 206q-12-2-20-14M41 188q-11-2-18-13M43 170q-10-2-16-11M46 152q-8-2-13-10M50 134q-6-2-9-8"/>
         <path d="M39 260q12-5 18-17M38 242q12-5 19-17M38 224q11-5 17-16M39 206q10-4 16-15M41 188q10-4 14-13M43 170q8-4 12-11M46 152q7-3 9-10M50 134q5-3 6-8"/>
       </g>
-      <!-- thân sau + nắp mở -->
-      <rect x="86" y="128" width="236" height="140" rx="9" fill="#F8F2E6" stroke="#B3A894" stroke-width="1.5"/>
-      <path d="M87 129L204 52 321 129z" fill="#F3ECDF" stroke="#B3A894" stroke-width="1.5" stroke-linejoin="round"/>
-      <!-- lá thư hồi âm nhô lên -->
-      <g transform="rotate(-3 204 120)">
-        <rect x="112" y="72" width="184" height="150" rx="4" fill="#FFFDF8" stroke="#CFC5B3" stroke-width="1.4"/>
-        <path d="M132 100h96M132 120h144M132 140h128M132 160h138" stroke="#DDD5C6" stroke-width="1.4" stroke-linecap="round"/>
-        <use href="#dau-sap-la" x="250" y="90" width="34" height="34"/>
+      <!-- lá thư hồi âm gấp đôi, đóng dấu sáp -->
+      <g transform="rotate(-5 210 150)">
+        <rect x="104" y="58" width="210" height="176" rx="5" fill="#FFFDF8" stroke="#CFC5B3" stroke-width="1.4"/>
+        <path d="M104 146h210" stroke="#E8E1D4" stroke-width="1.4"/>
+        <path d="M126 88h104M126 108h158M126 128h140M126 168h150M126 188h120" stroke="#DDD5C6" stroke-width="1.4" stroke-linecap="round"/>
+        <use href="#dau-sap-la" x="268" y="74" width="34" height="34"/>
       </g>
-      <!-- mặt trước phong bì -->
-      <path d="M86 130L204 210 322 130v128a9 9 0 0 1-9 9H95a9 9 0 0 1-9-9z" fill="#FBF6EC" stroke="#B3A894" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M88 266l84-56M320 266l-84-56" stroke="#DDD5C6" stroke-width="1.4"/>
-      <!-- tem nét đứt có lá dương xỉ -->
-      <g transform="translate(270 218)">
-        <rect width="36" height="40" rx="2" fill="#FFFDF8" stroke="#B3A894" stroke-width="1.3" stroke-dasharray="3 2.5"/>
-        <path d="M18 34V8M18 14q-5-1-7-5M18 14q5-1 7-5M18 21q-6-1-8-6M18 21q6-1 8-6M18 28q-5-1-7-5M18 28q5-1 7-5" stroke="#7E9474" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <!-- chìa khóa nhỏ nằm chéo trên lá thư -->
+      <g transform="translate(126 222) rotate(-18)">
+        <circle r="24" fill="#F1E6CC" stroke="#B3A894" stroke-width="1.6"/>
+        <circle r="9" fill="#FFFDF8" stroke="#B3A894" stroke-width="1.4"/>
+        <rect x="22" y="-6" width="132" height="12" rx="5" fill="#F1E6CC" stroke="#B3A894" stroke-width="1.6"/>
+        <path d="M128 6v14h10V6M144 6v10h8V6" fill="#F1E6CC" stroke="#B3A894" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M-12 -12q8-6 18-4" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      </g>
+      <!-- thẻ tên đeo vào chìa khóa: mã thư của riêng bạn -->
+      <path d="M146 232C156 244 164 246 172 244" fill="none" stroke="#B3A894" stroke-width="1.3" stroke-linecap="round"/>
+      <g transform="translate(170 236) rotate(-4)">
+        <rect width="62" height="28" rx="4" fill="#FFFDF8" stroke="#B3A894" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+        <circle cx="9" cy="14" r="3" fill="none" stroke="#B3A894" stroke-width="1.2"/>
+        <path d="M20 11h32M20 18h22" stroke="#7E9474" stroke-width="1.6" stroke-linecap="round"/>
       </g>
     </svg>
     <div>
@@ -1540,10 +1546,10 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
   <footer class="chan-trang" style="text-align:left">
     <div class="khung">
       <div style="display:flex;flex-direction:column;gap:10px">
-        <span class="logo"><svg aria-hidden="true"><use href="#i-la"/></svg>MindNest</span>
-        <p>MindNest – Khu vườn tâm sự là dự án do sinh viên thực hiện, tạo một không gian nhỏ để sinh viên UEH viết ra những điều khó nói và nhận lại lời động viên. Đây không phải trang chính thức của Đại học Kinh tế TP. Hồ Chí Minh.</p>
+        <span class="logo"><svg aria-hidden="true"><use href="#i-la"/></svg>Khu vườn tâm sự – MindNest</span>
+        <p>Khu vườn tâm sự – MindNest là dự án do sinh viên thực hiện, tạo một không gian nhỏ để sinh viên UEH viết ra những điều khó nói và nhận lại lời động viên. Đây không phải trang chính thức của Đại học Kinh tế TP. Hồ Chí Minh.</p>
       </div>
-      <p class="nho">MindNest không cung cấp dịch vụ tư vấn hay trị liệu tâm lý.<br>Khi gặp nguy hiểm khẩn cấp, hãy gọi 115.<br><button class="nut-chu" type="button" data-mo="hop-ho-tro">Xem nơi hỗ trợ</button></p>
+      <p class="nho">Khu vườn tâm sự không cung cấp dịch vụ tư vấn hay trị liệu tâm lý.<br>Khi gặp nguy hiểm khẩn cấp, hãy gọi 115.<br><button class="nut-chu" type="button" data-mo="hop-ho-tro">Xem nơi hỗ trợ</button></p>
     </div>
   </footer>
 </section>
@@ -2458,8 +2464,6 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
   }
   function hienLoiNhan(hieuUng) {
     if (hieuUng) hienChuTuTu(oLoiNhan, LOI_NHAN[loiDangHien]); else oLoiNhan.textContent = LOI_NHAN[loiDangHien];
-    $('nhan-loi-nhan').textContent = loiDangHien === loiHomNay ? 'Lời nhắn hôm nay · ' + ngayHomNay() : 'Thêm một lời nhắn cho bạn';
-    $('so-loi-nhan').textContent = (loiDangHien + 1) + ' / ' + LOI_NHAN.length;
   }
   (function ghiNgayLich() {
     var d = new Date(Date.now() + 7 * 3600e3);
@@ -3775,7 +3779,23 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
     li.appendChild(ky);
     return li;
   }
+  // Trên điện thoại chỉ hiện 3 tờ đầu, bấm "Xem thêm" mới mở hết (nút tự ẩn trên màn hình rộng)
+  var nutXemThemGhim = $('nut-xem-them-ghim');
+  function thuGonBangGhim() {
+    var so = luoiGhim.querySelectorAll('.giay-ghim').length;
+    luoiGhim.classList.toggle('thu-gon', so > 3);
+    nutXemThemGhim.hidden = so <= 3;
+    nutXemThemGhim.textContent = 'Xem thêm ' + (so - 3) + ' lời nhắn';
+  }
+  nutXemThemGhim.addEventListener('click', function () {
+    luoiGhim.classList.remove('thu-gon');
+    nutXemThemGhim.hidden = true;
+    var tiep = luoiGhim.querySelectorAll('.giay-ghim')[3];
+    if (tiep) { tiep.tabIndex = -1; tiep.focus({ preventScroll: true }); }
+  });
   function trangThaiBang(chu, nutChu, lam) {
+    nutXemThemGhim.hidden = true;
+    luoiGhim.classList.remove('thu-gon');
     luoiGhim.innerHTML = '';
     var li = taoPhanTu('li', 'trang-thai-bang');
     li.appendChild(taoPhanTu('p', null, chu));
@@ -3786,6 +3806,7 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
     if (XEM_THU) {
       luoiGhim.innerHTML = '';
       GHIM_MAU.forEach(function (g) { luoiGhim.appendChild(taoGiay(g, 'Mẫu')); });
+      thuGonBangGhim();
       return;
     }
     trangThaiBang('Đang mở bảng ghim…');
@@ -3797,6 +3818,7 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
       }
       luoiGhim.innerHTML = '';
       kq.loiNhan.forEach(function (g) { luoiGhim.appendChild(taoGiay(g)); });
+      thuGonBangGhim();
     }).catch(function () {
       trangThaiBang('Chưa kết nối được với bảng ghim. Bạn kiểm tra mạng rồi thử lại nhé.', 'Thử lại', taiBangGhim);
     });
