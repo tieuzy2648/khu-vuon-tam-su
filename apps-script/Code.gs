@@ -14,6 +14,9 @@
  * Trang "Lời nhắn mỗi ngày": mỗi dòng là một câu cho mục Góc lời nhắn. Thêm dòng để thêm câu,
  * chọn "Không" ở cột Hiển thị để tạm ẩn. Web đổi câu mỗi ngày theo thứ tự các câu đang hiển thị.
  *
+ * Trang "Góp ý hồi âm": người dùng đã đăng nhập chấm thư hồi âm (Có / Một chút / Chưa) và góp ý thêm
+ * ngay trong sổ Nhật ký cảm xúc. Mỗi lá thư chỉ giữ một dòng góp ý; gửi lại thì dòng cũ được cập nhật.
+ *
  * Trang "Tài khoản": mật khẩu và mã khôi phục chỉ lưu dạng băm có muối (không đọc ngược được).
  * Mã thư cũng chỉ lưu dạng băm, nên người xem bảng tính không biết mã của người gửi.
  */
@@ -50,6 +53,14 @@ var TIEU_DE_GHIM = ['Thời gian gửi', 'Biệt danh', 'Lời nhắn', 'Duyệt
 var COT_DUYET = 4, COT_GHIM_TAI_KHOAN = 5;
 var TRANG_THAI_DUYET = ['Chờ duyệt', 'Có', 'Không'];
 var SO_GHIM_HIEN_TOI_DA = 30;
+
+/* Góp ý về thư hồi âm (từ sổ Nhật ký cảm xúc) */
+var TEN_TRANG_GOP_Y = 'Góp ý hồi âm';
+var TIEU_DE_GOP_Y = ['Thời gian', 'Mã thư (rút gọn)', 'Chủ đề', 'Thư hồi âm có giúp không', 'Góp ý thêm', 'Tài khoản'];
+var COT_GY_MA = 2, COT_GY_MUC_DO = 4, COT_GY_GHI_CHU = 5, COT_GY_TAI_KHOAN = 6;
+var MUC_DO_GOP_Y = ['Có', 'Một chút', 'Chưa'];
+var DO_DAI_GOP_Y_TOI_DA = 1000;
+var GIOI_HAN_GOP_Y_MOI_PHUT = 60;
 
 /* Tài khoản người dùng */
 var TEN_TRANG_TK = 'Tài khoản';
@@ -119,6 +130,13 @@ function caiDat() {
       .setHelpText('Chọn "Không" để tạm ẩn câu này khỏi web').build());
   CacheService.getScriptCache().remove('loinhanngay');
 
+  var gy = ss.getSheetByName(TEN_TRANG_GOP_Y) || ss.insertSheet(TEN_TRANG_GOP_Y);
+  gy.getRange(1, 1, 1, TIEU_DE_GOP_Y.length).setValues([TIEU_DE_GOP_Y]).setFontWeight('bold');
+  gy.setFrozenRows(1);
+  gy.setColumnWidth(COT_GY_GHI_CHU, 420);
+  gy.getRange('E:E').setWrap(true);
+  gy.hideColumns(COT_GY_TAI_KHOAN);
+
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('MUOI')) props.setProperty('MUOI', Utilities.getUuid() + Utilities.getUuid());
   if (!props.getProperty('BI_MAT')) props.setProperty('BI_MAT', Utilities.getUuid() + Utilities.getUuid());
@@ -129,7 +147,8 @@ function caiDat() {
 var HANH_DONG = {
   gui: guiThu, tracuu: traCuu, ghim: ghimLoiNhan, bangghim: xemBangGhim,
   dangky: dangKy, dangnhap: dangNhap, khoiphuc: khoiPhuc, hopthu: xemHopThu,
-  catthu: catThu, doibietdanh: doiBietDanh, xoataikhoan: xoaTaiKhoan, loinhanngay: xemLoiNhanNgay
+  catthu: catThu, doibietdanh: doiBietDanh, xoataikhoan: xoaTaiKhoan, loinhanngay: xemLoiNhanNgay,
+  gopy: gopYHoiAm
 };
 
 function doGet() {
@@ -266,19 +285,71 @@ function catThu(d) {
   return { ok: true };
 }
 
+/**
+ * Góp ý của người gửi về thư hồi âm (từ sổ Nhật ký cảm xúc).
+ * Chỉ nhận cho thư thuộc tài khoản đang đăng nhập và đã có hồi âm; mỗi thư một dòng, gửi lại thì cập nhật.
+ */
+function gopYHoiAm(d) {
+  var tk = xacThuc(d.token);
+  if (!tk) return loi('phien');
+  var id = String(d.id || '');
+  var mucDo = String(d.mucDo || '');
+  var ghiChu = String(d.ghiChu || '').trim();
+  if (!/^[0-9a-f]{16}$/.test(id) || MUC_DO_GOP_Y.indexOf(mucDo) < 0) return loi('lua_chon');
+  if (ghiChu.length > DO_DAI_GOP_Y_TOI_DA) return loi('noi_dung');
+  if (vuotGioiHan('gopy', GIOI_HAN_GOP_Y_MOI_PHUT)) return loi('qua_tai');
+
+  var sh = layTrang(TEN_TRANG);
+  var hang = null;
+  timTatCa(sh, COT_TAI_KHOAN, tk.id).some(function (dong) {
+    var h = sh.getRange(dong, 1, 1, TIEU_DE_COT.length).getValues()[0];
+    if (String(h[COT_MA - 1]).slice(0, 16) === id) { hang = h; return true; }
+    return false;
+  });
+  if (!hang || !thongTinPhanHoi(hang)) return loi('khong_tim_thay');
+
+  var khoa = LockService.getScriptLock();
+  khoa.waitLock(20000);
+  try {
+    var gy = layTrang(TEN_TRANG_GOP_Y);
+    var dongCu = -1;
+    timTatCa(gy, COT_GY_MA, id).some(function (dong) {
+      if (String(gy.getRange(dong, COT_GY_TAI_KHOAN).getValue()) === tk.id) { dongCu = dong; return true; }
+      return false;
+    });
+    var giaTri = [new Date(), id, String(hang[COT_CHU_DE - 1] || ''), mucDo, antoan(ghiChu), tk.id];
+    if (dongCu > 0) gy.getRange(dongCu, 1, 1, giaTri.length).setValues([giaTri]);
+    else gy.appendRow(giaTri);
+  } finally {
+    khoa.releaseLock();
+  }
+  return { ok: true };
+}
+
 /** Nhật ký hòm thư: các thư đã gửi, lời hồi đáp và lời nhắn đã ghim của tài khoản. */
 function xemHopThu(d) {
   var tk = xacThuc(d.token);
   if (!tk) return loi('phien');
   if (vuotGioiHan('hopthu', GIOI_HAN_HOP_THU_MOI_PHUT)) return loi('qua_tai');
 
+  var gopYDaGui = {};
+  var gy = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TEN_TRANG_GOP_Y);
+  if (gy) {
+    timTatCa(gy, COT_GY_TAI_KHOAN, tk.id).forEach(function (dong) {
+      var h = gy.getRange(dong, 1, 1, TIEU_DE_GOP_Y.length).getValues()[0];
+      gopYDaGui[String(h[COT_GY_MA - 1])] = { mucDo: String(h[COT_GY_MUC_DO - 1] || ''), ghiChu: boDauNhay(h[COT_GY_GHI_CHU - 1]) };
+    });
+  }
+
   var thu = [];
   var sh = layTrang(TEN_TRANG);
   timTatCa(sh, COT_TAI_KHOAN, tk.id).forEach(function (dong) {
     var h = sh.getRange(dong, 1, 1, TIEU_DE_COT.length).getValues()[0];
     var tt = thongTinPhanHoi(h);
+    var idThu = String(h[COT_MA - 1]).slice(0, 16);
     thu.push({
-      id: String(h[COT_MA - 1]).slice(0, 16),
+      gopY: gopYDaGui[idThu] || null,
+      id: idThu,
       thoiGian: h[0] instanceof Date ? h[0].getTime() : 0,
       ngay: dinhNgay(h[0], 'dd/MM/yyyy HH:mm'),
       chuDe: String(h[COT_CHU_DE - 1] || ''),

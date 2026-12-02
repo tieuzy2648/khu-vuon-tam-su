@@ -17,7 +17,7 @@ và ô tra cứu chỉ nhận 2 mã mẫu `VUONNHO2026` (đã có hồi đáp) v
 2. Mở **Tiện ích mở rộng → Apps Script**.
 3. Xóa code mẫu, dán toàn bộ nội dung file `apps-script/Code.gs`, bấm **Lưu**.
 4. Ở thanh trên, chọn hàm `caiDat` rồi bấm **Chạy**. Google sẽ hỏi quyền truy cập bảng tính, hãy cho phép.
-   Hàm này tạo ba trang **Thư**, **Bảng ghim**, **Tài khoản** cùng các khóa bí mật dùng để mã hóa mã thư,
+   Hàm này tạo các trang **Thư**, **Bảng ghim**, **Tài khoản**, **Lời nhắn mỗi ngày**, **Góp ý hồi âm** cùng các khóa bí mật dùng để mã hóa mã thư,
    mật khẩu và phiên đăng nhập.
 
 > **Đang dùng bản cũ?** Dán đè `Code.gs` mới, chạy lại `caiDat` một lần (dữ liệu cũ được giữ nguyên,
@@ -77,6 +77,17 @@ và ô tra cứu chỉ nhận 2 mã mẫu `VUONNHO2026` (đã có hồi đáp) v
   nên sẽ không xuất hiện ở đây.
 - Người chưa có tài khoản: biệt danh chỉ lưu trên trình duyệt, máy chủ chỉ nhận khi họ ghim lời nhắn.
   Người có tài khoản: lời nhắn ký bằng biệt danh của tài khoản.
+
+## Góp ý về thư hồi âm (sổ Nhật ký cảm xúc)
+
+- Người dùng đã đăng nhập mở **Hộp thư của tôi** sẽ thấy một cuốn sổ. Ở mỗi lá thư đã có hồi âm, họ có thể
+  chấm "Thư hồi âm có giúp bạn không?" (`Có` / `Một chút` / `Chưa`) và viết góp ý thêm.
+- Góp ý nằm ở trang tính **Góp ý hồi âm** (hàm `caiDat` tự tạo trang này): thời gian, mã thư rút gọn
+  (16 ký tự đầu của mã đã băm, khớp với cột Mã thư ẩn ở trang Thư), chủ đề, mức độ, góp ý thêm.
+  Mỗi lá thư chỉ có một dòng; người dùng gửi lại thì dòng đó được cập nhật.
+- Đây là số liệu cho bước **Test**: đếm tỉ lệ `Có` / `Một chút` / `Chưa` để biết thư hồi âm có thật sự giúp được không.
+- Phần **"Nhật ký của mình"** trong sổ chỉ lưu trên trình duyệt của người dùng, **không gửi về bảng tính**,
+  nhóm không đọc được.
 
 ## Lời nhắn mỗi ngày (Góc lời nhắn)
 
