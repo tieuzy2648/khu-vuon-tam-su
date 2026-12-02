@@ -335,38 +335,19 @@ body{overflow-x:clip}
   --ht-la:#7E9474;--ht-sap:#A9573F;--ht-nut:#3F5643;--ht-nut-dam:#33473A;--ht-net:#B3A894;--ht-sang:#E9D9A6;
 }
 .vung-vuon{padding-block:24px 96px}
-.hop-vuon{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;border:1px solid var(--ht-vien);color:var(--ht-chu);
-  background-color:var(--ht-nen);
-  /* vân giấy rất nhẹ: hai lớp chấm li ti lệch nhau */
-  background-image:radial-gradient(rgba(35,48,42,.035) .8px,transparent 1.2px),radial-gradient(rgba(35,48,42,.025) .8px,transparent 1.2px);
-  background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
-  padding:56px clamp(20px,5vw,64px) 40px;display:flex;flex-direction:column;gap:40px}
-/* vệt nắng mờ ở góc trên phải, trôi rất chậm */
-.hop-vuon::before{content:"";position:absolute;z-index:-1;top:-220px;right:-200px;width:620px;height:620px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,244,214,.95) 0%,rgba(255,244,214,.45) 38%,rgba(255,244,214,0) 68%);pointer-events:none;
-  animation:troi-nang 20s ease-in-out infinite alternate}
-@keyframes troi-nang{from{transform:translate(0,0)}to{transform:translate(-60px,40px)}}
+/* Khu Hòm thư dùng chung bố cục với các khu khác: không khung thẻ riêng, tiêu đề/nút theo kiểu chung của trang */
+.hop-vuon{position:relative;isolation:isolate;color:var(--ht-chu);display:flex;flex-direction:column;gap:40px}
 
 .ban-viet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
 .ban-viet-chu{display:flex;flex-direction:column;gap:18px;min-width:0}
-.ban-viet-chu .nhan-nho{color:var(--ht-phu);opacity:1}
-.ban-viet-chu h2{font-family:var(--f-tieu-de);font-weight:500;font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.2;color:var(--ht-chu);text-wrap:balance}
-.ban-viet-chu .mo-ta-thu{color:var(--ht-phu);font-size:1.05rem;max-width:46ch}
-.ban-viet-chu .hang-nut{margin-top:6px}
-.nut-viet,.nut-hop-thu{min-height:48px;padding:12px 26px;border-radius:999px;font-size:1rem;gap:10px}
-.nut-viet svg,.nut-hop-thu svg{width:20px;height:20px;flex:none}
-.nut-viet{background:var(--ht-nut);color:#FFFDF8;border:1.5px solid var(--ht-nut)}
-.nut-hop-thu{background:#FFFDF8;color:var(--ht-chu);border:1.5px solid var(--ht-nut)}
-@media (hover:hover){
-  .nut-viet:hover{background:var(--ht-nut-dam);transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(35,48,42,.55)}
-  .nut-hop-thu:hover{background:#FFFFFF;transform:translateY(-1px);box-shadow:0 10px 22px -16px rgba(35,48,42,.45)}
-}
-.nut-viet:focus-visible,.nut-hop-thu:focus-visible,#hom-thu .nut-chu:focus-visible,#hom-thu a:focus-visible{outline:3px solid var(--ht-nut);outline-offset:3px}
-.dong-phu{font-size:.92rem;color:var(--ht-phu)}
-.trang-thai-vuon{font-size:.92rem;color:var(--ht-chu);background:var(--ht-the);border:1px solid var(--ht-vien);border-radius:14px;padding:10px 14px;align-self:flex-start;max-width:100%}
+.ban-viet-chu{gap:14px}
+.ban-viet-chu .mo-ta-thu{font-size:1.06rem;max-width:46ch;margin:0}
+.ban-viet-chu .hang-nut{margin-top:10px}
+.nut-viet svg,.nut-hop-thu svg{width:18px;height:18px;flex:none}
+.trang-thai-vuon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 0;font-size:.92rem;color:var(--ht-phu)}
+.trang-thai-vuon::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ht-la)}
 .trang-thai-vuon:empty{display:none}
-.trang-thai-vuon button,.lien-ket-phu .nut-chu{color:var(--ht-nut);text-decoration-color:var(--ht-la);font-size:inherit;padding:0}
-.lien-ket-phu{font-size:.92rem;color:var(--ht-phu)}
+.trang-thai-vuon button{color:var(--la-dam);font-size:inherit;padding:0}
 
 /* Hình minh họa */
 .ban-viet-hinh{position:relative;min-width:0}
@@ -414,7 +395,7 @@ body{overflow-x:clip}
 .thu-minh-hoa .cham-thu-moi{opacity:0}
 .hop-vuon.co-thu-moi .cham-thu-moi{animation:nhap-nhay 2.4s ease-in-out infinite}
 @keyframes nhap-nhay{0%,100%{opacity:.25}50%{opacity:1}}
-.nhan-thu-moi{position:absolute;top:4%;right:4%;display:none;align-items:center;gap:8px;background:var(--ht-the);border:1px solid var(--ht-vien);border-radius:999px;padding:6px 14px 6px 10px;font-size:.88rem;font-weight:600;color:var(--ht-chu);box-shadow:0 8px 18px -14px rgba(35,48,42,.5)}
+.nhan-thu-moi{position:absolute;z-index:3;top:0;right:0;display:none;align-items:center;gap:8px;background:var(--ht-the);border:1px solid var(--ht-vien);border-radius:999px;padding:6px 14px 6px 10px;font-size:.88rem;font-weight:600;color:var(--ht-chu);box-shadow:0 8px 18px -14px rgba(35,48,42,.5)}
 .nhan-thu-moi::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ht-nut);animation:nhap-nhay 2.4s ease-in-out infinite}
 .hop-vuon.co-thu-moi .nhan-thu-moi{display:inline-flex}
 
@@ -429,22 +410,24 @@ body{overflow-x:clip}
 .hop-vuon.cho-hien.da-thay .net-ve{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
 
 /* Ba bước */
-.buoc-thu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:buoc}
-.buoc-thu li{counter-increment:buoc;background:var(--ht-the);border:1px solid var(--ht-vien);border-radius:18px;padding:20px;display:grid;grid-template-columns:36px 1fr;gap:4px 14px;align-items:start;min-width:0}
+.buoc-thu{list-style:none;margin:0;padding:28px 0 0;border-top:1px solid var(--vien);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;counter-reset:buoc}
+.buoc-thu li{counter-increment:buoc;display:flex;align-items:center;gap:12px;min-width:0}
+.buoc-thu li:not(:last-child){padding-right:20px;position:relative}
+.buoc-thu li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:24px;height:1px;background:var(--vien)}
 .buoc-thu li::before{content:counter(buoc);grid-row:span 2;width:36px;height:36px;border-radius:50%;border:1px solid var(--ht-vien);display:grid;place-items:center;font-family:var(--f-tieu-de);font-weight:500;color:var(--ht-nut);background:var(--ht-nen)}
-.buoc-thu b{font-weight:600;color:var(--ht-chu);font-size:1rem}
-.buoc-thu span{color:var(--ht-phu);font-size:.92rem;line-height:1.6}
-.ghi-chu-vuon{font-size:.9rem;color:var(--ht-phu);text-align:center;margin-top:-16px}
+.buoc-thu b{font-weight:600;color:var(--chu);font-size:.98rem}
+.ghi-chu-vuon{font-size:.9rem;color:var(--ht-phu);margin:-24px 0 0}
 .ghi-chu-vuon a{color:var(--ht-nut);text-decoration-color:var(--ht-la);text-underline-offset:3px;font-weight:600}
 
 @media (max-width:767px){
   .vung-vuon{padding-block:12px 64px}
-  .hop-vuon{padding:36px 20px 28px;border-radius:22px;gap:28px}
+  .hop-vuon{gap:28px}
   .ban-viet{grid-template-columns:1fr}
   .ban-viet-hinh{order:-1}
   .thu-minh-hoa{max-width:400px}
-  .buoc-thu{grid-template-columns:1fr}
-  .ghi-chu-vuon{margin-top:-8px}
+  .buoc-thu{flex-direction:column;align-items:flex-start}
+  .buoc-thu li:not(:last-child)::after{content:none}
+  .ghi-chu-vuon{margin-top:-12px}
 }
 @media (max-width:420px){
   .ban-viet-chu .hang-nut .nut{flex:1 1 100%}
@@ -1368,12 +1351,10 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
           <h2 id="td-hom-thu">Có điều gì muốn kể, cứ viết ra đây.</h2>
           <p class="mo-ta-thu">Viết ra những điều bạn chưa biết kể cùng ai. Một bạn trong nhóm sẽ đọc thật chậm và gửi lại thư hồi âm, hoặc chỉ lặng lẽ lắng nghe nếu bạn muốn vậy.</p>
           <div class="hang-nut">
-            <button class="nut nut-viet" type="button" id="nut-cat-thu"><svg aria-hidden="true"><use href="#i-but"/></svg>Viết thư</button>
-            <button class="nut nut-hop-thu" type="button" id="nut-lay-thu"><svg aria-hidden="true"><use href="#i-thu"/></svg>Hộp thư của tôi</button>
+            <button class="nut nut-chinh nut-viet" type="button" id="nut-cat-thu"><svg aria-hidden="true"><use href="#i-but"/></svg>Viết thư</button>
+            <button class="nut nut-phu nut-hop-thu" type="button" id="nut-lay-thu"><svg aria-hidden="true"><use href="#i-thu"/></svg>Hộp thư của tôi</button>
           </div>
-          <p class="dong-phu">Không cần tài khoản. Gửi ẩn danh, tra cứu hồi âm bằng mã thư.</p>
-          <p class="trang-thai-vuon" id="trang-thai-vuon" aria-live="polite">Đăng nhập để hòm thư nhớ giúp bạn mọi lá thư đã gửi và nhận.</p>
-          <p class="lien-ket-phu"><button class="nut-chu" type="button" data-mo="thu-huong-dan">Hòm thư hoạt động thế nào?</button></p>
+          <p class="trang-thai-vuon" id="trang-thai-vuon" aria-live="polite">Gửi ẩn danh, không cần tài khoản.</p>
         </div>
 
         <div class="ban-viet-hinh">
@@ -1451,9 +1432,9 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
       </div>
 
       <ol class="buoc-thu">
-        <li><b>Viết điều bạn muốn kể</b><span>Không cần hay, không cần đầy đủ. Cứ viết như đang kể với một người bạn.</span></li>
-        <li><b>Chọn điều bạn cần</b><span>Chỉ cần được viết ra, một lá thư lắng nghe, hay gợi ý nơi hỗ trợ phù hợp.</span></li>
-        <li><b>Nhận hồi âm trong 3–5 ngày</b><span>Tra cứu bằng mã thư, hoặc mở Hộp thư của tôi nếu bạn đã đăng nhập.</span></li>
+        <li><b>Viết điều bạn muốn kể</b></li>
+        <li><b>Chọn điều bạn cần</b></li>
+        <li><b>Nhận hồi âm trong 3–5 ngày</b></li>
       </ol>
       <p class="ghi-chu-vuon">Khu vườn là nơi lắng nghe, không phải dịch vụ tư vấn hay trị liệu tâm lý. <button class="nut-chu" type="button" data-mo="hop-ho-tro">Xem nơi hỗ trợ khi cần</button></p>
     </div>
@@ -1464,15 +1445,31 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
 <section class="vung tra-cuu" id="tra-cuu" aria-labelledby="td-tra-cuu" style="padding-top:24px">
   <div class="trang-tri tt-loi-da" aria-hidden="true"><svg viewBox="0 0 300 140"><use href="#loi-da"/></svg></div>
   <div class="khung">
-    <svg class="minh-hoa" viewBox="0 0 320 260" role="img" aria-label="Một phong bì đang mở với lá thư bên trong">
-      <ellipse cx="160" cy="236" rx="130" ry="14" fill="#E6EBDF"/>
-      <rect x="92" y="50" width="136" height="120" rx="8" fill="#FFFDF6" stroke="#DCCFC0" stroke-width="2.5"/>
-      <path d="M112 80h96M112 100h96M112 120h64" stroke="#DCCFC0" stroke-width="3" stroke-linecap="round"/>
-      <path d="M60 120l100 70 100-70v96a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="#A9B99D"/>
-      <path d="M60 120l100-62 100 62" fill="none" stroke="#536B56" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M62 222l78-52M258 222l-78-52" stroke="#536B56" stroke-width="2.5" opacity=".5"/>
-      <path d="M238 56c4-14 14-22 28-22-2 14-12 22-28 22z" fill="#536B56"/>
-      <path d="M232 70c-12-6-16-18-12-30 12 6 16 18 12 30z" fill="#A9B99D"/>
+    <svg class="minh-hoa" viewBox="0 0 360 290" role="img" aria-label="Một phong bì màu kem đang mở, lá thư hồi âm có dòng kẻ nhô lên, cạnh một cành dương xỉ">
+      <ellipse cx="190" cy="272" rx="140" ry="8" fill="#23302A" opacity=".06"/>
+      <!-- cành dương xỉ nét vẽ (cùng kiểu với khu Hòm thư) -->
+      <g fill="none" stroke="#7E9474" stroke-width="1.5" stroke-linecap="round">
+        <path d="M40 278C37 232 40 178 62 104"/>
+        <path d="M39 260q-14-2-23-14M38 242q-14-2-23-15M38 224q-13-2-21-15M39 206q-12-2-20-14M41 188q-11-2-18-13M43 170q-10-2-16-11M46 152q-8-2-13-10M50 134q-6-2-9-8"/>
+        <path d="M39 260q12-5 18-17M38 242q12-5 19-17M38 224q11-5 17-16M39 206q10-4 16-15M41 188q10-4 14-13M43 170q8-4 12-11M46 152q7-3 9-10M50 134q5-3 6-8"/>
+      </g>
+      <!-- thân sau + nắp mở -->
+      <rect x="86" y="128" width="236" height="140" rx="9" fill="#F8F2E6" stroke="#B3A894" stroke-width="1.5"/>
+      <path d="M87 129L204 52 321 129z" fill="#F3ECDF" stroke="#B3A894" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- lá thư hồi âm nhô lên -->
+      <g transform="rotate(-3 204 120)">
+        <rect x="112" y="72" width="184" height="150" rx="4" fill="#FFFDF8" stroke="#CFC5B3" stroke-width="1.4"/>
+        <path d="M132 100h96M132 120h144M132 140h128M132 160h138" stroke="#DDD5C6" stroke-width="1.4" stroke-linecap="round"/>
+        <use href="#dau-sap-la" x="250" y="90" width="34" height="34"/>
+      </g>
+      <!-- mặt trước phong bì -->
+      <path d="M86 130L204 210 322 130v128a9 9 0 0 1-9 9H95a9 9 0 0 1-9-9z" fill="#FBF6EC" stroke="#B3A894" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M88 266l84-56M320 266l-84-56" stroke="#DDD5C6" stroke-width="1.4"/>
+      <!-- tem nét đứt có lá dương xỉ -->
+      <g transform="translate(270 218)">
+        <rect width="36" height="40" rx="2" fill="#FFFDF8" stroke="#B3A894" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+        <path d="M18 34V8M18 14q-5-1-7-5M18 14q5-1 7-5M18 21q-6-1-8-6M18 21q6-1 8-6M18 28q-5-1-7-5M18 28q5-1 7-5" stroke="#7E9474" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      </g>
     </svg>
     <div>
       <div class="dau-muc" style="margin-bottom:24px">
@@ -2738,8 +2735,8 @@ dialog.hop-so{width:min(1180px,calc(100% - 24px));background:var(--hat-giay),#F4
     var tt = $('trang-thai-vuon');
     tt.innerHTML = '';
     if (!phien) {
-      tt.appendChild(document.createTextNode('Muốn hòm thư nhớ giúp mọi lá thư đã gửi và nhận? '));
-      tt.appendChild(taoNut('Đăng nhập', 'nut-chu', function () { moDangNhap(); }));
+      tt.appendChild(document.createTextNode('Gửi ẩn danh, không cần tài khoản.'));
+      tt.appendChild(taoNut('Đăng nhập để lưu lại thư', 'nut-chu', function () { moDangNhap(); }));
     } else if (hopThu && hopThu.chuaTai) {
       tt.textContent = 'Đang mở hòm thư của ' + phien.bietDanh + '…';
     } else {
